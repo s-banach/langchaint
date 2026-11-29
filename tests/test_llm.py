@@ -1123,22 +1123,20 @@ def test_config_fingerprint_ignores_mapping_insertion_order() -> None:
 
 
 def test_config_fingerprint_uses_json_object_keys() -> None:
+    class _IntKey(int, Enum):
+        ONE = 1
+
     objects = ({2: "a", 11: "b"}, {"2": "a", "11": "b"}, {2: "a", "11": "b"})
     fingerprints = {
         llm_from_adapter(FakeAdapter(), extra_body={"example": value}).config_fingerprint()
         for value in objects
     }
     assert len(fingerprints) == 1
-
-
-def test_config_fingerprint_rejects_colliding_json_object_keys() -> None:
-    class _IntKey(int, Enum):
-        ONE = 1
-
-    for example in ({1: "a", "1": "b"}, {_IntKey.ONE: "a", "1": "b"}):
-        llm = llm_from_adapter(FakeAdapter(), extra_body={"example": example})
+    for colliding in ({1: "a", "1": "b"}, {_IntKey.ONE: "a", "1": "b"}):
         with pytest.raises(TypeError, match="duplicate JSON object key"):
-            _ = llm.config_fingerprint()
+            _ = llm_from_adapter(
+                FakeAdapter(), extra_body={"example": colliding}
+            ).config_fingerprint()
 
 
 def test_config_fingerprint_identifies_json_arrays_by_their_ordered_values() -> None:

@@ -693,8 +693,7 @@ def _wire_tool_choice(tool_choice: ToolChoice, *, parallel_tool_calls: bool) -> 
 def _prepared_mapping(mapping: Mapping[str, object]) -> dict[str, object]:
     """Apply the SDK's request conversion to in-memory values.
 
-    `anthropic._utils.prepare_request_data(..., location="query")` (anthropic 2.14.0) leaves file
-    inputs for the SDK to read when it sends the request.
+    Query conversion leaves file inputs for the SDK to read when it sends the request.
     """
     prepared: dict[str, object] = prepare_request_data(mapping, location="query")
     return prepared
@@ -1087,7 +1086,6 @@ class AnthropicMessagesAdapter(Adapter):
         legacy_bedrock = isinstance(self.client, AsyncAnthropicBedrock)
         if legacy_bedrock:
             version = extra_body.get("anthropic_version", "bedrock-2023-05-31")
-            # Uses `anthropic._constants.ANTHROPIC_API_VERSION` (anthropic 2.14.0).
             extra_body["anthropic_version"] = (
                 ANTHROPIC_API_VERSION if isinstance(version, (Omit, NotGiven)) else version
             )

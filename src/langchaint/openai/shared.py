@@ -95,10 +95,7 @@ def _image_data_uri(image_part: ImagePart) -> str:
 def _wire_json_object(
     fields: Mapping[str, object], *, sdk_type: object = object
 ) -> dict[str, object]:
-    """Capture the JSON object the SDK sends, leaving encoding errors to the request.
-
-    Uses `openai._utils.transform` and `openai._utils._json.openapi_dumps` (openai 3.60.0).
-    """
+    """Capture the JSON object the SDK sends, leaving encoding errors to the request."""
     try:
         encoded = openapi_dumps(transform(fields, sdk_type))
     except (TypeError, ValueError, RecursionError):

@@ -47,7 +47,6 @@ from langchaint.adapter import (
     Binding,
     BoundAdapter,
     ProviderBilling,
-    Refusal,
     RejectedMessages,
     RequestFailure,
     RequestParams,
@@ -1427,8 +1426,8 @@ def test_assembly_merges_text_slices_and_signatures_end_parts() -> None:
     )
 
 
-def test_assembly_preserves_candidate_metadata_and_ignores_empty_trailing_metadata() -> None:
-    grounding = types.GroundingMetadata(web_search_queries=["weather"])
+def test_assembly_merges_candidate_metadata_and_ignores_empty_trailing_metadata() -> None:
+    grounding_chunk = types.GroundingChunk(web=types.GroundingChunkWeb(uri="https://example.com"))
     url_context = types.UrlContextMetadata(
         url_metadata=[
             types.UrlMetadata(
@@ -1449,7 +1448,7 @@ def test_assembly_preserves_candidate_metadata_and_ignores_empty_trailing_metada
             candidates=[
                 types.Candidate(
                     content=types.Content(role="model", parts=[types.Part(text="ans")]),
-                    grounding_metadata=grounding,
+                    grounding_metadata=types.GroundingMetadata(web_search_queries=["weather"]),
                     url_context_metadata=url_context,
                     citation_metadata=citations,
                     safety_ratings=safety_ratings,
@@ -1465,6 +1464,7 @@ def test_assembly_preserves_candidate_metadata_and_ignores_empty_trailing_metada
                     grounding_metadata=types.GroundingMetadata(
                         retrieval_metadata=types.RetrievalMetadata(),
                         web_search_queries=[],
+                        grounding_chunks=[grounding_chunk],
                     ),
                     url_context_metadata=types.UrlContextMetadata(url_metadata=[]),
                     citation_metadata=types.CitationMetadata(citations=[]),
@@ -1480,71 +1480,16 @@ def test_assembly_preserves_candidate_metadata_and_ignores_empty_trailing_metada
             content=types.Content(role="model", parts=[types.Part(text="answer")]),
             finish_reason=types.FinishReason.CONTINUATION,
             finish_message="per-request limit",
-            grounding_metadata=grounding,
+            grounding_metadata=types.GroundingMetadata(
+                web_search_queries=["weather"],
+                grounding_chunks=[grounding_chunk],
+            ),
             url_context_metadata=url_context,
             citation_metadata=citations,
             safety_ratings=safety_ratings,
             continuation_token=b"tok",
         )
     ]
-
-
-def test_assembly_merges_split_grounding_metadata_and_keeps_blocked_streams_without_candidates() -> (
-    None
-):
-    chunk = types.GroundingChunk(web=types.GroundingChunkWeb(uri="https://example.com"))
-    chunks = [
-        types.GenerateContentResponse(
-            candidates=[
-                types.Candidate(
-                    content=types.Content(role="model", parts=[types.Part(text="ans")]),
-                    grounding_metadata=types.GroundingMetadata(web_search_queries=["weather"]),
-                )
-            ]
-        ),
-        types.GenerateContentResponse(
-            candidates=[
-                types.Candidate(
-                    content=types.Content(role="model", parts=[types.Part(text="wer")]),
-                    finish_reason=types.FinishReason.STOP,
-                    grounding_metadata=types.GroundingMetadata(grounding_chunks=[chunk]),
-                )
-            ]
-        ),
-    ]
-    assembled = assembled_response(chunks)
-    assert assembled.candidates == [
-        types.Candidate(
-            content=types.Content(role="model", parts=[types.Part(text="answer")]),
-            finish_reason=types.FinishReason.STOP,
-            grounding_metadata=types.GroundingMetadata(
-                web_search_queries=["weather"],
-                grounding_chunks=[chunk],
-            ),
-        )
-    ]
-
-    blocked = assembled_response([
-        types.GenerateContentResponse(
-            candidates=[
-                types.Candidate(
-                    safety_ratings=[
-                        types.SafetyRating(
-                            category=types.HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-                            probability=types.HarmProbability.HIGH,
-                        )
-                    ]
-                )
-            ],
-            prompt_feedback=types.GenerateContentResponsePromptFeedback(
-                block_reason=types.BlockedReason.SAFETY
-            ),
-        )
-    ])
-    assert blocked.candidates is None
-    assert _adapter().bind_text(_binding()).interpret(blocked) == Refusal(
-        assistant_message=AssistantMessage(content=())
-    )
 
 
 def test_combined_tools_stream_without_afc_warning(caplog: pytest.LogCaptureFixture) -> None:

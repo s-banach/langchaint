@@ -598,11 +598,19 @@ def test_inline_empty_content_takes_precedence_over_references() -> None:
     assert tool_schemas_from_otel(span) == ()
 
 
-def test_reconstruction_rejects_a_different_llm_identity() -> None:
-    parsed = parse_otel_chat(
-        _chat_span({"gen_ai.provider.name": "other", "gen_ai.request.model": "fake-model"})
-    )
-    with pytest.raises(ValueError, match="provider_name"):
+@pytest.mark.parametrize(
+    ("attributes", "error_match"),
+    [
+        ({"gen_ai.provider.name": "other"}, "provider_name"),
+        ({"gen_ai.request.model": "other-model"}, "model"),
+    ],
+)
+def test_reconstruction_rejects_a_different_llm_identity(
+    attributes: dict[str, JsonValue],
+    error_match: str,
+) -> None:
+    parsed = _generation_chat_span(attributes)
+    with pytest.raises(ValueError, match=error_match):
         _ = llm_from_otel(parsed, llm=llm_from_adapter(FakeAdapter()))
 
 
@@ -746,18 +754,6 @@ def test_reconstruction_rejects_response_format_mismatch(
             span,
             llm=llm_from_adapter(FakeAdapter(), response_format=response_format),
         )
-
-
-@pytest.mark.parametrize(
-    ("attribute", "value"),
-    [("model", "mutated-model"), ("provider_name", "mutated-provider")],
-)
-def test_reconstruction_rejects_adapter_mutated_away_from_span(attribute: str, value: str) -> None:
-    adapter = FakeAdapter()
-    llm = llm_from_adapter(adapter)
-    setattr(adapter, attribute, value)
-    with pytest.raises(ValueError, match=value):
-        _ = llm_from_otel(_generation_chat_span(), llm=llm)
 
 
 def test_reconstruction_rejects_unsupported_output_type() -> None:

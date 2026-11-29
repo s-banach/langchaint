@@ -786,7 +786,6 @@ class OpenAIResponsesAdapter(_OpenAIGenerationAdapterBase):
                         "type": "json_schema",
                         "name": response_format.__name__,
                         "strict": True,
-                        # Uses `openai.lib._pydantic._ensure_strict_json_schema` (openai 3.60.0).
                         "schema": _wire_json_object(
                             _ensure_strict_json_schema(schema, path=(), root=schema),
                             sdk_type=dict[str, object],

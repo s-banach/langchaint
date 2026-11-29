@@ -1009,7 +1009,6 @@ class GeminiGenerateContentAdapter(Adapter):
         binding = binding.snapshot()
         extra_body = binding.extra_body
         if extra_body is None:
-            # google-genai 3.6.1 exposes client HTTP options only on `_api_client._http_options`.
             extra_body = deepcopy(self.client._api_client._http_options.extra_body or {})  # pyrefly: ignore[protected-access]
         if not binding.parallel_tool_calls:
             raise ValueError(
@@ -1497,8 +1496,6 @@ class _BoundGemini(BoundAdapter):
     @override
     def config_fingerprint_data(self) -> Mapping[str, object]:
         """Return the model URL parameters and the JSON body fields shared by every input.
-
-        Uses google-genai 3.6.1 internal `_GenerateContentParameters` converters and `_common` helpers.
 
         Raises:
             TypeError: The SDK cannot prepare the bound model or configuration.

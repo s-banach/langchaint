@@ -8,7 +8,6 @@ Cache parameters match the Responses API values and follow `Binding.automatic_ca
 
 import base64
 from collections.abc import AsyncIterator, Callable, Mapping, Sequence
-from copy import deepcopy
 from dataclasses import dataclass, replace
 from typing import Literal, cast, override
 
@@ -942,10 +941,9 @@ class _BoundOpenAIChatCompletions(BoundAdapter):
             wire_messages = _wire_messages(messages)
         except _RejectedMessagesError as rejected:
             return RejectedMessages(error_text=str(rejected))
-        precomputed = deepcopy(self._precomputed_fields, {id(omit): omit})
         return _OpenAIChatCompletionsRequestParams(
-            precomputed=precomputed,
-            messages=[*precomputed.messages_prefix, *wire_messages],
+            precomputed=self._precomputed_fields,
+            messages=[*self._precomputed_fields.messages_prefix, *wire_messages],
         )
 
     @override

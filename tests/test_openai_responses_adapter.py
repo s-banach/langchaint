@@ -1034,9 +1034,6 @@ def test_the_request_sends_the_bound_tools_include_and_extra_body() -> None:
         )
         vector_store_ids.clear()
         extra_body["safety_identifier"] = "user-8"
-        request = bound_adapter.build_request_params([])
-        assert isinstance(request, _OpenAIResponsesRequestParams)
-        request.precomputed.include.clear()
         return bound_adapter
 
     assert _request_body_sent(bind) == {

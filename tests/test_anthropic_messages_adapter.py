@@ -1047,14 +1047,8 @@ def test_legacy_bedrock_requests_and_fingerprints_use_the_bound_extra_body() -> 
                 extra_body=extra_body,
             )
             fingerprint = llm.config_fingerprint()
-            with pytest.raises(GenerationError) as caught:
+            with pytest.raises(GenerationError):
                 await llm.generate_one("q")
-            request = caught.value.request_params
-            assert isinstance(request, _AnthropicRequestParams)
-            assert request.precomputed.extra_body is not None
-            request_metadata = request.precomputed.extra_body["metadata"]
-            assert isinstance(request_metadata, dict)
-            request_metadata.clear()
             extra_body["anthropic_version"] = "custom"
             metadata["user_id"] = "edited"
             assert llm.config_fingerprint() == fingerprint

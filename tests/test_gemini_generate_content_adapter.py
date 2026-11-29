@@ -773,9 +773,7 @@ def test_automatic_cache_breakpoints_has_no_effect_on_the_fingerprint() -> None:
 
 def test_build_request_params_isolates_the_bound_model_and_config() -> None:
     generation_config = {"topK": 5}
-    binding = _binding(
-        extra_body={"generation_config": generation_config}, tool_schemas=(_echo_schema(),)
-    )
+    binding = _binding(extra_body={"generation_config": generation_config})
     adapter = _adapter()
     bound = adapter.bind_text(binding)
     messages = [UserMessage(content="hi")]
@@ -786,11 +784,6 @@ def test_build_request_params_isolates_the_bound_model_and_config() -> None:
 
     adapter.model = "another-model"
     generation_config["candidateCount"] = 2
-    assert request.config.tools is not None
-    request.config.tools.clear()
-    assert request.config.http_options is not None
-    assert request.config.http_options.extra_body is not None
-    request.config.http_options.extra_body.clear()
 
     following_request = bound.build_request_params(messages)
     assert isinstance(following_request, _GeminiRequestParams)

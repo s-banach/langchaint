@@ -1061,11 +1061,6 @@ def test_the_text_request_sends_the_bound_system_prompt_and_extra_body() -> None
             _binding(system_prompt="sys", extra_body={"metadata": metadata})
         )
         metadata["user"] = "user-8"
-        request = bound_adapter.build_request_params([])
-        assert isinstance(request, _OpenAIChatCompletionsRequestParams)
-        system_message = request.messages[0]
-        assert system_message["role"] == "system"
-        system_message["content"] = "edited"
         return bound_adapter
 
     assert _request_body_sent(bind) == {

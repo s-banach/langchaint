@@ -1,7 +1,6 @@
 """Implement the OpenAI Responses API through the official openai SDK."""
 
 from collections.abc import AsyncIterator, Mapping, Sequence
-from copy import deepcopy
 from dataclasses import dataclass, replace
 from typing import Literal, cast, override
 
@@ -787,6 +786,7 @@ class OpenAIResponsesAdapter(_OpenAIGenerationAdapterBase):
                         "type": "json_schema",
                         "name": response_format.__name__,
                         "strict": True,
+                        # Uses `openai.lib._pydantic._ensure_strict_json_schema` (openai 3.60.0).
                         "schema": _wire_json_object(
                             _ensure_strict_json_schema(schema, path=(), root=schema),
                             sdk_type=dict[str, object],
@@ -1008,10 +1008,9 @@ class _BoundOpenAIResponses(BoundAdapter):
             wire_input = _wire_input(messages)
         except _RejectedMessagesError as rejected:
             return RejectedMessages(error_text=str(rejected))
-        precomputed = deepcopy(self._precomputed_fields, {id(omit): omit})
         return _OpenAIResponsesRequestParams(
-            precomputed=precomputed,
-            input=[*precomputed.input_prefix, *wire_input],
+            precomputed=self._precomputed_fields,
+            input=[*self._precomputed_fields.input_prefix, *wire_input],
         )
 
     @override

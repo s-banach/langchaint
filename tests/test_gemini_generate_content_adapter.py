@@ -4,6 +4,7 @@ Tests cover Usage, stop reasons, reasoning, tool calls, streams, and errors.
 """
 
 import json
+import logging
 import math
 from collections.abc import AsyncIterator, Mapping, Sequence
 from dataclasses import replace
@@ -326,6 +327,9 @@ _NO_SDK_RETRIES = types.HttpOptions(
 )
 """The http_options every binding sends, so max_requests counts every request."""
 
+_NO_SDK_AFC = types.AutomaticFunctionCallingConfig(disable=True)
+"""The automatic_function_calling config every binding sends, so the SDK runs no tool loop or AFC warning."""
+
 
 def _echo_schema() -> ToolSchema:
     return ToolSchema(
@@ -362,19 +366,28 @@ _CONFIG_CASES = [
     _ConfigCase(
         "unset_fields_send_nothing",
         _binding(),
-        types.GenerateContentConfig(automatic_continuation=False, http_options=_NO_SDK_RETRIES),
+        types.GenerateContentConfig(
+            automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
+            http_options=_NO_SDK_RETRIES,
+        ),
     ),
     # Implicit caching has no wire form, so the parameter changes nothing.
     _ConfigCase(
         "automatic_cache_breakpoints_has_no_wire_form",
         _binding(automatic_cache_breakpoints=True),
-        types.GenerateContentConfig(automatic_continuation=False, http_options=_NO_SDK_RETRIES),
+        types.GenerateContentConfig(
+            automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
+            http_options=_NO_SDK_RETRIES,
+        ),
     ),
     _ConfigCase(
         "system_prompt_text",
         _binding(system_prompt="be terse"),
         types.GenerateContentConfig(
             automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
             system_instruction="be terse",
             http_options=_NO_SDK_RETRIES,
         ),
@@ -384,6 +397,7 @@ _CONFIG_CASES = [
         _binding(system_prompt=(TextPart(text="a"), TextPart(text="b"))),
         types.GenerateContentConfig(
             automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
             system_instruction=types.Content(parts=[types.Part(text="a"), types.Part(text="b")]),
             http_options=_NO_SDK_RETRIES,
         ),
@@ -393,6 +407,7 @@ _CONFIG_CASES = [
         _binding(max_completion_tokens=64, temperature=0.5),
         types.GenerateContentConfig(
             automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
             temperature=0.5,
             max_output_tokens=64,
             http_options=_NO_SDK_RETRIES,
@@ -403,6 +418,7 @@ _CONFIG_CASES = [
         _binding(reasoning_level="HIGH"),
         types.GenerateContentConfig(
             automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
             thinking_config=types.ThinkingConfig(
                 thinking_level=types.ThinkingLevel.HIGH, include_thoughts=True
             ),
@@ -421,6 +437,7 @@ _CONFIG_CASES = [
         ),
         types.GenerateContentConfig(
             automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
             http_options=types.HttpOptions(
                 retry_options=types.HttpRetryOptions(attempts=1),
                 extra_body={
@@ -436,6 +453,7 @@ _CONFIG_CASES = [
         _binding(tool_schemas=(_echo_schema(),), provider_executed_tools=({"google_search": {}},)),
         types.GenerateContentConfig(
             automatic_continuation=False,
+            automatic_function_calling=_NO_SDK_AFC,
             tools=[
                 types.Tool(function_declarations=[_ECHO_DECLARATION]),
                 types.Tool(google_search=types.GoogleSearch()),
@@ -455,6 +473,7 @@ _CONFIG_CASES = [
             _binding(provider_executed_tools=(provider_executed_tool,)),
             types.GenerateContentConfig(
                 automatic_continuation=False,
+                automatic_function_calling=_NO_SDK_AFC,
                 tools=[types.Tool.model_validate(provider_executed_tool)],
                 tool_config=types.ToolConfig(include_server_side_tool_invocations=True),
                 http_options=_NO_SDK_RETRIES,
@@ -616,12 +635,24 @@ _BIND_DEFECTS = [
         )
         for provider_executed_tool in _UNSUPPORTED_PROVIDER_EXECUTED_TOOLS
     ),
-    # Deprecated Gemini 2.5 models have no provider-executed tool path.
+    # Deprecated Gemini 2.5 and non-Gemini-3+ models have no provider-executed tool path.
     _BindDefect(
         "provider_executed_tools_on_gemini_2_5",
         _binding(provider_executed_tools=({"google_search": {}},)),
-        "Gemini 3",
+        "Gemini 3 or newer",
         _adapter(model="gemini-2.5-flash"),
+    ),
+    _BindDefect(
+        "provider_executed_tools_on_gemma_3",
+        _binding(provider_executed_tools=({"google_search": {}},)),
+        "Gemini 3 or newer",
+        _adapter(model="gemma-3-27b-it"),
+    ),
+    _BindDefect(
+        "provider_executed_tools_on_non_numeric_gemini_version",
+        _binding(provider_executed_tools=({"google_search": {}},)),
+        "Gemini 3 or newer",
+        _adapter(model="gemini-3x-flash"),
     ),
     _BindDefect(
         "provider_executed_tools_on_vertex_ai",
@@ -689,6 +720,16 @@ def test_an_unsendable_binding_raises_at_bind(defect: _BindDefect) -> None:
         _ = defect.adapter.bind_text(defect.binding)
 
 
+@pytest.mark.parametrize("model", ["gemini-4-neon", "models/gemini-4-carbon"])
+def test_provider_executed_tools_bind_on_gemini_4(model: str) -> None:
+    config = _request_config(
+        _binding(provider_executed_tools=({"google_search": {}},)),
+        _adapter(model=model),
+    )
+    assert config.tools == [types.Tool(google_search=types.GoogleSearch())]
+    assert config.tool_config == types.ToolConfig(include_server_side_tool_invocations=True)
+
+
 def test_structured_bind_sends_the_response_schema() -> None:
     request = (
         _adapter()
@@ -698,6 +739,7 @@ def test_structured_bind_sends_the_response_schema() -> None:
     assert isinstance(request, _GeminiRequestParams)
     assert request.config == types.GenerateContentConfig(
         automatic_continuation=False,
+        automatic_function_calling=_NO_SDK_AFC,
         response_mime_type="application/json",
         response_json_schema=without_schema_titles(TypeAdapter(_Answer).json_schema()),
         http_options=_NO_SDK_RETRIES,
@@ -708,6 +750,7 @@ def test_service_tier_is_sent_and_fingerprinted() -> None:
     adapter = _adapter(service_tier="flex")
     assert _request_config(_binding(), adapter) == types.GenerateContentConfig(
         automatic_continuation=False,
+        automatic_function_calling=_NO_SDK_AFC,
         service_tier=types.ServiceTier.FLEX,
         http_options=_NO_SDK_RETRIES,
     )
@@ -1062,6 +1105,7 @@ def test_as_json_holds_the_request_without_transport_config() -> None:
             "tool_call",
         ),
         (_response(None, finish_reason=types.FinishReason.SAFETY), "refusal"),
+        (_response(None, finish_reason=types.FinishReason.MODEL_ARMOR), "refusal"),
         (
             _response(
                 [
@@ -1073,7 +1117,7 @@ def test_as_json_holds_the_request_without_transport_config() -> None:
             "max_completion_tokens",
         ),
     ],
-    ids=["function_call", "safety", "max_tokens"],
+    ids=["function_call", "safety", "model_armor", "max_tokens"],
 )
 def test_a_finished_candidate_gives_its_stop_reason(
     response: types.GenerateContentResponse, expected: StopReason
@@ -1387,6 +1431,96 @@ def test_assembly_merges_text_slices_and_signatures_end_parts() -> None:
         usage_metadata=_usage_metadata(),
         grounding_metadata=types.GroundingMetadata(web_search_queries=["weather"]),
     )
+
+
+def test_assembly_preserves_candidate_metadata_and_ignores_empty_trailing_metadata() -> None:
+    grounding = types.GroundingMetadata(web_search_queries=["weather"])
+    url_context = types.UrlContextMetadata(
+        url_metadata=[
+            types.UrlMetadata(
+                retrieved_url="https://example.com",
+                url_retrieval_status=types.UrlRetrievalStatus.URL_RETRIEVAL_STATUS_SUCCESS,
+            )
+        ]
+    )
+    citations = types.CitationMetadata(citations=[types.Citation(uri="https://example.com")])
+    safety_ratings = [
+        types.SafetyRating(
+            category=types.HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+            probability=types.HarmProbability.NEGLIGIBLE,
+        )
+    ]
+    chunks = [
+        types.GenerateContentResponse(
+            candidates=[
+                types.Candidate(
+                    content=types.Content(role="model", parts=[types.Part(text="ans")]),
+                    grounding_metadata=grounding,
+                    url_context_metadata=url_context,
+                    citation_metadata=citations,
+                    safety_ratings=safety_ratings,
+                )
+            ]
+        ),
+        types.GenerateContentResponse(
+            candidates=[
+                types.Candidate(
+                    content=types.Content(role="model", parts=[types.Part(text="wer")]),
+                    finish_reason=types.FinishReason.CONTINUATION,
+                    finish_message="per-request limit",
+                    grounding_metadata=types.GroundingMetadata(
+                        retrieval_metadata=types.RetrievalMetadata(),
+                        web_search_queries=[],
+                    ),
+                    url_context_metadata=types.UrlContextMetadata(url_metadata=[]),
+                    citation_metadata=types.CitationMetadata(citations=[]),
+                    safety_ratings=[],
+                    continuation_token=b"tok",
+                )
+            ]
+        ),
+    ]
+    assembled = assembled_response(chunks)
+    assert assembled.candidates == [
+        types.Candidate(
+            content=types.Content(role="model", parts=[types.Part(text="answer")]),
+            finish_reason=types.FinishReason.CONTINUATION,
+            finish_message="per-request limit",
+            grounding_metadata=grounding,
+            url_context_metadata=url_context,
+            citation_metadata=citations,
+            safety_ratings=safety_ratings,
+            continuation_token=b"tok",
+        )
+    ]
+
+
+def test_combined_tools_stream_without_afc_warning(caplog: pytest.LogCaptureFixture) -> None:
+    sent: list[dict[str, object]] = []
+
+    async def scenario() -> str:
+        async with _recording_http_client(sent) as http_client:
+            client = genai.Client(
+                api_key="offline",
+                vertexai=False,
+                http_options=types.HttpOptions(httpx_async_client=http_client),
+            )
+            bound = _adapter(client=client, model="gemini-4-neon").bind_text(
+                _binding(
+                    tool_schemas=(_echo_schema(),),
+                    provider_executed_tools=({"google_search": {}},),
+                )
+            )
+            request = bound.build_request_params([UserMessage(content="hi")])
+            assert isinstance(request, _GeminiRequestParams)
+            stream = await bound.open_stream(request, request_count=0)
+            items = [item async for item in stream.items()]
+            return "".join(item for item in items if isinstance(item, str))
+
+    with caplog.at_level(logging.WARNING, logger="google_genai"):
+        assert run_with_timeout(scenario()) == "hey"
+    assert len(sent) == 1
+    assert not caplog.records
 
 
 def test_a_mid_stream_error_propagates_from_items() -> None:

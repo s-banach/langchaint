@@ -356,7 +356,7 @@ class Gemini:
           The adapter reads one candidate per response.
           Every letter case and underscore spelling of `candidateCount` counts.
         - `provider_executed_tools` is nonempty and `tool_choice` is not `"auto"`.
-        - `provider_executed_tools` is nonempty and the model is not a Gemini 3 model.
+        - `provider_executed_tools` is nonempty and the model is not a Gemini 3 or newer model.
         - A provider-executed tool sets no field or sets an unsupported field.
           The supported fields are `code_execution`, `file_search`, `google_maps`, `google_search`, and `url_context`.
         - Google Search enables image search.

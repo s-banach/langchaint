@@ -93,6 +93,7 @@ _REFUSAL_FINISH_REASONS = frozenset({
     types.FinishReason.IMAGE_SAFETY,
     types.FinishReason.IMAGE_PROHIBITED_CONTENT,
     types.FinishReason.IMAGE_RECITATION,
+    types.FinishReason.MODEL_ARMOR,
 })
 """The finish reasons where the model or a filter declined to answer: the assistant message is a refusal."""
 
@@ -219,21 +220,29 @@ class GeminiPricingTable:
         return self.long_context.applied_to(rates, prompt_tokens=prompt_token_count)
 
 
+def _is_gemini_3_or_newer(model: str) -> bool:
+    """Return whether `model` names a Gemini 3 or newer model identifier."""
+    model_id = model.rsplit("/", 1)[-1]
+    if not model_id.startswith("gemini-"):
+        return False
+    major_digits = model_id.removeprefix("gemini-").split("-", 1)[0].split(".", 1)[0]
+    return major_digits.isascii() and major_digits.isdigit() and int(major_digits) >= 3
+
+
 def _require_provider_executed_tool_support(
     *,
     model: str,
     pricing: GeminiPricingTable,
     provider_executed_tool_fields: frozenset[str],
 ) -> None:
-    """Require Gemini 3 and a stated per-query price for each bound charged tool.
+    """Require Gemini 3 or newer and a stated per-query price for each bound charged tool.
 
     Raises:
-        ValueError: the model is not Gemini 3.
+        ValueError: the model is not Gemini 3 or newer.
             Also raised when a bound charged tool has no stated price.
     """
-    model_id = model.rsplit("/", 1)[-1]
-    if provider_executed_tool_fields and not model_id.startswith("gemini-3"):
-        raise ValueError("Gemini provider_executed_tools require a Gemini 3 model")
+    if provider_executed_tool_fields and not _is_gemini_3_or_newer(model):
+        raise ValueError("Gemini provider_executed_tools require a Gemini 3 or newer model")
     if "google_search" in provider_executed_tool_fields:
         require_stated_rate(
             rate_name="google_search_usd_per_query", rate=pricing.google_search_usd_per_query
@@ -981,8 +990,9 @@ class GeminiGenerateContentAdapter(Adapter):
     ) -> BoundAdapter:
         """Prepare the Gemini configuration shared by every input.
 
-        Disabling automatic continuation keeps the SDK from sending follow-up requests.
-        google-genai 3.0.0 enables automatic continuation by default.
+        Disabling automatic continuation and automatic function calling keeps the SDK from sending follow-up requests
+        or warning when function declarations accompany provider-executed tools.
+        google-genai 3.6.1 enables automatic continuation and automatic function calling by default.
         Structured configs send `response_json_schema` with `response_mime_type="application/json"`.
         Caches selected through `extra_body["cachedContent"]` must not declare tools.
         Bound tools determine output types.
@@ -992,7 +1002,8 @@ class GeminiGenerateContentAdapter(Adapter):
             pydantic.ValidationError: A provider-executed tool fails `types.Tool` validation.
             ValueError: Parallel calls are disabled, `system_prompt` is empty, or a key is reserved.
             ValueError: `extra_body` sets `generationConfig.candidateCount` to a value other than 1 or `None`.
-            ValueError: Provider-executed tools use a choice other than "auto", a pre-Gemini-3 model, or Vertex AI.
+            ValueError: Provider-executed tools use a choice other than "auto",
+                a model that is not Gemini 3 or newer, or Vertex AI.
             ValueError: A bound charged tool has no stated price.
         """
         binding = binding.snapshot()
@@ -1078,6 +1089,7 @@ class GeminiGenerateContentAdapter(Adapter):
                     ),
                 ),
                 automatic_continuation=False,
+                automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
                 system_instruction=system_instruction,
                 tools=tools,
                 tool_config=tool_config,
@@ -1134,6 +1146,22 @@ class GeminiGenerateContentAdapter(Adapter):
         return gemini_request_failure(error)
 
 
+def _has_populated_value(value: object) -> bool:
+    """Return whether `value` contains any value other than `None`, empty lists, or empty models."""
+    if isinstance(value, BaseModel):
+        return any(_has_populated_value(field_value) for _, field_value in value)
+    if _is_list(value):
+        return any(_has_populated_value(item) for item in value)
+    return value is not None
+
+
+def _prefer_populated[T](current: T | None, incoming: T | None) -> T | None:
+    """Return `incoming` when non-None and either `current` is absent or `incoming` is populated."""
+    if incoming is not None and (current is None or _has_populated_value(incoming)):
+        return incoming
+    return current
+
+
 class _ResponseAccumulator:
     """Assemble streamed chunks into one GenerateContentResponse.
 
@@ -1145,15 +1173,21 @@ class _ResponseAccumulator:
     def __init__(self) -> None:
         self.parts: list[types.Part] = []
         self.finish_reason: types.FinishReason | None = None
+        self.finish_message: str | None = None
         self.usage_metadata: types.GenerateContentResponseUsageMetadata | None = None
         self.model_version: str | None = None
         self.response_id: str | None = None
         self.prompt_feedback: types.GenerateContentResponsePromptFeedback | None = None
         self.grounding_metadata: types.GroundingMetadata | None = None
+        self.url_context_metadata: types.UrlContextMetadata | None = None
+        self.citation_metadata: types.CitationMetadata | None = None
+        self.safety_ratings: list[types.SafetyRating] | None = None
+        self.continuation_token: bytes | None = None
 
     def add(self, chunk: types.GenerateContentResponse) -> list[int]:
-        """Fold one chunk in: scalars take the last non-None value, parts append or merge.
+        """Fold one chunk in: scalars take the last non-None value, and parts append or merge.
 
+        Candidate metadata takes the last populated value.
         Only the first part can continue the last accumulated part.
         Continuation requires text parts with equal thought values and no prior thought_signature.
         Their text concatenates, and the incoming thought_signature ends the merged part.
@@ -1175,8 +1209,20 @@ class _ResponseAccumulator:
         candidate = candidates[0]
         if candidate.finish_reason is not None:
             self.finish_reason = candidate.finish_reason
-        if candidate.grounding_metadata is not None:
-            self.grounding_metadata = candidate.grounding_metadata
+        if candidate.finish_message is not None:
+            self.finish_message = candidate.finish_message
+        self.grounding_metadata = _prefer_populated(
+            self.grounding_metadata, candidate.grounding_metadata
+        )
+        self.url_context_metadata = _prefer_populated(
+            self.url_context_metadata, candidate.url_context_metadata
+        )
+        self.citation_metadata = _prefer_populated(
+            self.citation_metadata, candidate.citation_metadata
+        )
+        self.safety_ratings = _prefer_populated(self.safety_ratings, candidate.safety_ratings)
+        if candidate.continuation_token is not None:
+            self.continuation_token = candidate.continuation_token
         assembled_indices: list[int] = []
         for index, part in enumerate(_candidate_parts(chunk)):
             last = self.parts[-1] if self.parts else None
@@ -1206,7 +1252,12 @@ class _ResponseAccumulator:
                         types.Content(role="model", parts=list(self.parts)) if self.parts else None
                     ),
                     finish_reason=self.finish_reason,
+                    finish_message=self.finish_message,
                     grounding_metadata=self.grounding_metadata,
+                    url_context_metadata=self.url_context_metadata,
+                    citation_metadata=self.citation_metadata,
+                    safety_ratings=self.safety_ratings,
+                    continuation_token=self.continuation_token,
                 )
             ]
         return types.GenerateContentResponse(

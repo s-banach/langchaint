@@ -1147,11 +1147,13 @@ class GeminiGenerateContentAdapter(Adapter):
 
 
 def _has_populated_value(value: object) -> bool:
-    """Return whether `value` contains any value other than `None`, empty lists, or empty models."""
+    """Return whether `value` contains any value other than `None`, empty lists, empty mappings, or empty models."""
     if isinstance(value, BaseModel):
         return any(_has_populated_value(field_value) for _, field_value in value)
     if _is_list(value):
         return any(_has_populated_value(item) for item in value)
+    if _is_mapping(value):
+        return any(_has_populated_value(item) for item in value.values())
     return value is not None
 
 
@@ -1160,6 +1162,31 @@ def _prefer_populated[T](current: T | None, incoming: T | None) -> T | None:
     if incoming is not None and (current is None or _has_populated_value(incoming)):
         return incoming
     return current
+
+
+def _merge_metadata_model[ModelT: BaseModel](
+    current: ModelT | None, incoming: ModelT | None
+) -> ModelT | None:
+    """Merge populated fields from `incoming` onto `current`, preserving earlier fields."""
+    if incoming is None:
+        return current
+    if current is None:
+        return incoming
+    updates: dict[str, object] = {}
+    for (field_name, current_value), (_, incoming_value) in zip(current, incoming, strict=True):
+        if not _has_populated_value(incoming_value):
+            continue
+        if (
+            isinstance(current_value, BaseModel)
+            and isinstance(incoming_value, BaseModel)
+            and type(current_value) is type(incoming_value)
+        ):
+            current_model: BaseModel = current_value
+            incoming_model: BaseModel = incoming_value
+            updates[field_name] = _merge_metadata_model(current_model, incoming_model)
+        else:
+            updates[field_name] = incoming_value
+    return current.model_copy(update=updates) if updates else current
 
 
 class _ResponseAccumulator:
@@ -1187,7 +1214,7 @@ class _ResponseAccumulator:
     def add(self, chunk: types.GenerateContentResponse) -> list[int]:
         """Fold one chunk in: scalars take the last non-None value, and parts append or merge.
 
-        Candidate metadata takes the last populated value.
+        Candidate metadata models merge populated fields across chunks, and safety ratings take the last populated list.
         Only the first part can continue the last accumulated part.
         Continuation requires text parts with equal thought values and no prior thought_signature.
         Their text concatenates, and the incoming thought_signature ends the merged part.
@@ -1211,13 +1238,13 @@ class _ResponseAccumulator:
             self.finish_reason = candidate.finish_reason
         if candidate.finish_message is not None:
             self.finish_message = candidate.finish_message
-        self.grounding_metadata = _prefer_populated(
+        self.grounding_metadata = _merge_metadata_model(
             self.grounding_metadata, candidate.grounding_metadata
         )
-        self.url_context_metadata = _prefer_populated(
+        self.url_context_metadata = _merge_metadata_model(
             self.url_context_metadata, candidate.url_context_metadata
         )
-        self.citation_metadata = _prefer_populated(
+        self.citation_metadata = _merge_metadata_model(
             self.citation_metadata, candidate.citation_metadata
         )
         self.safety_ratings = _prefer_populated(self.safety_ratings, candidate.safety_ratings)

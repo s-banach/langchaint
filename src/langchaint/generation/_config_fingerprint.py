@@ -6,7 +6,6 @@ import json
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from enum import Enum
 from typing import TypeIs
 
 import pydantic
@@ -16,9 +15,7 @@ from langchaint.adapter import Adapter
 from langchaint.common.messages import Message
 
 type _CanonicalValue = None | bool | str | list[_CanonicalValue]
-type _ConfigContainer = (
-    Mapping[object, object] | list[object] | tuple[object, ...] | set[object] | frozenset[object]
-)
+type _ConfigContainer = Mapping[object, object] | list[object] | tuple[object, ...]
 
 
 @dataclass(frozen=True)
@@ -57,17 +54,55 @@ def llm_config_fingerprint(
     payload = [
         ["adapter", _class_identity(adapter_class)],
         ["provider_name", provider_name],
-        ["prepared_config", dict(prepared_config)],
+        ["prepared_config", prepared_config],
         ["response_format", response_format_fingerprint_data],
     ]
     try:
-        # JSON converts numeric object keys to strings before they can be sorted.
-        normalized: object = json.loads(json.dumps(payload, allow_nan=False))
-        encoded = json.dumps(normalized, sort_keys=True, separators=(",", ":"))
+        normalized = _normalize_json_value(payload, active_ids=set())
+        encoded = json.dumps(normalized, sort_keys=True, separators=(",", ":"), allow_nan=False)
     except (TypeError, ValueError) as exc:
         raise TypeError(f"Cannot encode prepared provider configuration as JSON: {exc}") from exc
     digest = hashlib.sha256(encoded.encode()).hexdigest()
     return f"sha256:{digest}"
+
+
+def _json_object_key(key: object) -> str:
+    if isinstance(key, str):
+        return key
+    if key is None or isinstance(key, (int, float)):
+        return json.dumps(key, allow_nan=False)
+    raise TypeError(f"keys must be str, int, float, bool or None, not {type(key).__name__}")
+
+
+def _normalize_json_mapping(
+    mapping: Mapping[object, object], *, active_ids: set[int]
+) -> dict[str, object]:
+    normalized_object: dict[str, object] = {}
+    for key, item in mapping.items():
+        key_str = _json_object_key(key)
+        if key_str in normalized_object:
+            raise ValueError(f"duplicate JSON object key {key_str!r}")
+        normalized_object[key_str] = _normalize_json_value(item, active_ids=active_ids)
+    return normalized_object
+
+
+def _normalize_json_value(value: object, *, active_ids: set[int]) -> object:
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    if not isinstance(value, (Mapping, list, tuple)):
+        raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+    container_id = id(value)
+    if container_id in active_ids:
+        raise ValueError("Circular reference detected")
+    active_ids.add(container_id)
+    try:
+        if isinstance(value, Mapping):
+            mapping: Mapping[object, object] = value
+            return _normalize_json_mapping(mapping, active_ids=active_ids)
+        sequence: Sequence[object] = value
+        return [_normalize_json_value(item, active_ids=active_ids) for item in sequence]
+    finally:
+        active_ids.remove(container_id)
 
 
 def input_fingerprint(messages: Sequence[Message]) -> str:
@@ -88,7 +123,7 @@ def _canonical_json(value: _CanonicalValue) -> str:
 def _is_config_container(value: object) -> TypeIs[_ConfigContainer]:
     if isinstance(value, Mapping):
         return True
-    return isinstance(value, (list, tuple, set, frozenset))
+    return isinstance(value, (list, tuple))
 
 
 class _Canonicalizer:
@@ -122,8 +157,6 @@ class _Canonicalizer:
         """Encode one supported value or raise `TypeError` with its path."""
         if value is None:
             return ["none"]
-        if isinstance(value, Enum):
-            return ["enum", _class_identity(type(value)), ["name", value.name]]
         if type(value) in (bool, int, float, str, bytes):
             return self._scalar(value, path=path)
         if isinstance(value, BaseModel):
@@ -171,11 +204,7 @@ class _Canonicalizer:
                 return self._mapping(value, path=path)
             if isinstance(value, list):
                 return self._sequence("list", value, path=path)
-            if isinstance(value, tuple):
-                return self._sequence("tuple", value, path=path)
-            if isinstance(value, set):
-                return self._set("set", value, path=path)
-            return self._set("frozenset", value, path=path)
+            return self._sequence("tuple", value, path=path)
         finally:
             self._active_container_ids.remove(container_id)
 
@@ -194,17 +223,6 @@ class _Canonicalizer:
         path: str,
     ) -> _CanonicalValue:
         items = [self.value(item, path=f"{path}[{index}]") for index, item in enumerate(value)]
-        return [kind, items]
-
-    def _set(
-        self,
-        kind: str,
-        value: set[object] | frozenset[object],
-        *,
-        path: str,
-    ) -> _CanonicalValue:
-        items = [self.value(item, path=f"{path}[set item]") for item in value]
-        items.sort(key=_canonical_json)
         return [kind, items]
 
     @staticmethod

@@ -4,6 +4,7 @@ import threading
 import time
 from collections.abc import AsyncIterator, Callable, Iterator, Mapping, Sequence
 from contextlib import AbstractContextManager, nullcontext
+from enum import Enum
 from pathlib import Path
 from types import MappingProxyType
 from typing import Literal, assert_type, override
@@ -1128,6 +1129,16 @@ def test_config_fingerprint_uses_json_object_keys() -> None:
         for value in objects
     }
     assert len(fingerprints) == 1
+
+
+def test_config_fingerprint_rejects_colliding_json_object_keys() -> None:
+    class _IntKey(int, Enum):
+        ONE = 1
+
+    for example in ({1: "a", "1": "b"}, {_IntKey.ONE: "a", "1": "b"}):
+        llm = llm_from_adapter(FakeAdapter(), extra_body={"example": example})
+        with pytest.raises(TypeError, match="duplicate JSON object key"):
+            _ = llm.config_fingerprint()
 
 
 def test_config_fingerprint_identifies_json_arrays_by_their_ordered_values() -> None:

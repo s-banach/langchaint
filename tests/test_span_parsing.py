@@ -748,6 +748,18 @@ def test_reconstruction_rejects_response_format_mismatch(
         )
 
 
+@pytest.mark.parametrize(
+    ("attribute", "value"),
+    [("model", "mutated-model"), ("provider_name", "mutated-provider")],
+)
+def test_reconstruction_rejects_adapter_mutated_away_from_span(attribute: str, value: str) -> None:
+    adapter = FakeAdapter()
+    llm = llm_from_adapter(adapter)
+    setattr(adapter, attribute, value)
+    with pytest.raises(ValueError, match=value):
+        _ = llm_from_otel(_generation_chat_span(), llm=llm)
+
+
 def test_reconstruction_rejects_unsupported_output_type() -> None:
     span = _generation_chat_span({"gen_ai.output.type": "image"})
     with pytest.raises(OtelToLangchaintConversionError, match=r"gen_ai\.output\.type"):

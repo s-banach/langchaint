@@ -74,7 +74,6 @@ from langchaint.adapter import (
     ToolChoice,
     _RejectedMessagesError,
     narrowed_request_params,
-    prepared_request_fields,
     record_request_failure_fallthrough,
     reject_extra_body_keys_the_adapter_populates,
     request_failure_from_response,
@@ -82,6 +81,7 @@ from langchaint.adapter import (
     retry_after_seconds_from_headers,
     sdk_retry_decision,
     validated_provider_executed_tool_types,
+    without_omitted_fields,
 )
 from langchaint.billing.pricing import (
     UNPRICED_TOKEN_RATES,
@@ -1282,12 +1282,13 @@ class _BoundAnthropic(BoundAdapter):
         provider_executed_tools: _AnthropicProviderExecutedTools,
     ) -> None:
         self._adapter = adapter
+        self._client = adapter.client
         self._precomputed_fields = precomputed_fields
         self._provider_executed_tools = provider_executed_tools
 
     @override
     def config_fingerprint_data(self) -> Mapping[str, object]:
-        return prepared_request_fields(self._precomputed_fields, omitted_class=Omit)
+        return without_omitted_fields(vars(self._precomputed_fields), omitted_class=Omit)
 
     @override
     def billing_from_raw(self, raw: BaseModel) -> ProviderBilling:
@@ -1326,7 +1327,8 @@ class _BoundAnthropic(BoundAdapter):
         if isinstance(wire_messages, RejectedMessages):
             return wire_messages
         return _AnthropicRequestParams(
-            precomputed=deepcopy(self._precomputed_fields), messages=wire_messages
+            precomputed=deepcopy(self._precomputed_fields, {id(omit): omit}),
+            messages=wire_messages,
         )
 
     @override
@@ -1344,7 +1346,7 @@ class _BoundAnthropic(BoundAdapter):
         """
         params = narrowed_request_params(request_params, _AnthropicRequestParams)
         precomputed = params.precomputed
-        manager = self._adapter.client.messages.stream(
+        manager = self._client.messages.stream(
             model=precomputed.model,
             max_tokens=precomputed.max_tokens,
             system=precomputed.system,

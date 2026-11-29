@@ -61,6 +61,7 @@ class Admission:
         """Bind the block to its SharedBackoff and store the validated budget."""
         self._shared_backoff = shared_backoff
         self._budget_seconds = budget_seconds
+        self._held = False
 
     async def __aenter__(self) -> "Admission":
         """Wait in the queue until the request may start.
@@ -83,6 +84,7 @@ class Admission:
             raise GaveUpWaitingError(
                 f"gave up waiting for admission after a budget of {self._budget_seconds} seconds"
             ) from None
+        self._held = True
         return self
 
     def record(self, request_failure: RequestFailure) -> RequestFailure:
@@ -92,6 +94,16 @@ class Admission:
         """
         return self._shared_backoff.record(request_failure)
 
+    def release(self) -> None:
+        """Return the held permit idempotently.
+
+        Does nothing before entry or after an earlier release.
+        """
+        if not self._held:
+            return
+        self._held = False
+        self._shared_backoff._release_permit()  # pyrefly: ignore[protected-access]
+
     async def __aexit__(
         self,
         exc_type: type[BaseException] | None,
@@ -99,7 +111,7 @@ class Admission:
         traceback: TracebackType | None,
     ) -> Literal[False]:
         """Return the permit."""
-        self._shared_backoff._release_permit()  # pyrefly: ignore[protected-access]
+        self.release()
         return False
 
 

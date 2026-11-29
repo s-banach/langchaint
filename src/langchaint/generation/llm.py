@@ -1,12 +1,10 @@
 """Provider-neutral LLM binding, request admission, retries, and batch generation."""
 
-from __future__ import annotations
-
 import asyncio
 from collections.abc import Callable, Coroutine, Mapping, Sequence
 from functools import cached_property, partial
-from pathlib import Path  # noqa: TC003 (public annotations)
-from typing import TYPE_CHECKING, Final, Protocol, overload
+from pathlib import Path
+from typing import Final, Protocol, Self, overload
 
 from pydantic import BaseModel
 
@@ -33,7 +31,7 @@ from langchaint.common.observed_operation import (
     start_observed_operation,
 )
 from langchaint.common.request_failure import RequestFailure, _request_failure_of
-from langchaint.common.sequence_not_str import SequenceNotStr  # noqa: TC001 (public annotations)
+from langchaint.common.sequence_not_str import SequenceNotStr
 from langchaint.concurrency.run_many import max_pending_for_requests, run_many
 from langchaint.concurrency.shared_backoff import PrivateBackoff, SharedBackoff
 from langchaint.generation._config_fingerprint import (
@@ -242,7 +240,7 @@ def _build_llm(
     max_requests: int = 3,
     automatic_cache_breakpoints: bool | None = None,
     tool_schemas: tuple[ToolSchema, ...] | None = None,
-) -> LLM[BaseModel | str, ToolManager | None]:
+) -> "LLM[BaseModel | str, ToolManager | None]":
     tool_manager = _resolve_tool_manager(tools, observer=observer)
     if tool_schemas is None:
         tool_schemas = () if tool_manager is None else tool_manager.schemas()
@@ -380,7 +378,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         extra_body: Mapping[str, object] | None | Unchanged = ...,
         max_requests: int | Unchanged = ...,
         automatic_cache_breakpoints: bool | None | Unchanged = ...,
-    ) -> LLM[NewOutputT, ToolManager]: ...
+    ) -> "LLM[NewOutputT, ToolManager]": ...
     @overload
     def bind[NewOutputT: str | BaseModel](
         self,
@@ -397,10 +395,10 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         extra_body: Mapping[str, object] | None | Unchanged = ...,
         max_requests: int | Unchanged = ...,
         automatic_cache_breakpoints: bool | None | Unchanged = ...,
-    ) -> LLM[NewOutputT, None]: ...
+    ) -> "LLM[NewOutputT, None]": ...
     @overload
-    def bind[NewOutputT: str | BaseModel](
-        self: LLM[OutputT, ToolManagerT],
+    def bind[CallToolManagerT: ToolManager | None, NewOutputT: str | BaseModel](
+        self: "LLM[str | BaseModel, CallToolManagerT]",
         *,
         response_format: type[NewOutputT],
         tools: Unchanged = ...,
@@ -414,10 +412,10 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         extra_body: Mapping[str, object] | None | Unchanged = ...,
         max_requests: int | Unchanged = ...,
         automatic_cache_breakpoints: bool | None | Unchanged = ...,
-    ) -> LLM[NewOutputT, ToolManagerT]: ...
+    ) -> "LLM[NewOutputT, CallToolManagerT]": ...
     @overload
-    def bind(
-        self: LLM[OutputT, ToolManagerT],
+    def bind[CallOutputT: str | BaseModel](
+        self: "LLM[CallOutputT, ToolManager | None]",
         *,
         response_format: Unchanged = ...,
         tools: ToolManager | ToolSequence,
@@ -431,10 +429,10 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         extra_body: Mapping[str, object] | None | Unchanged = ...,
         max_requests: int | Unchanged = ...,
         automatic_cache_breakpoints: bool | None | Unchanged = ...,
-    ) -> LLM[OutputT, ToolManager]: ...
+    ) -> "LLM[CallOutputT, ToolManager]": ...
     @overload
-    def bind(
-        self: LLM[OutputT, ToolManagerT],
+    def bind[CallOutputT: str | BaseModel](
+        self: "LLM[CallOutputT, ToolManager | None]",
         *,
         response_format: Unchanged = ...,
         tools: None,
@@ -448,10 +446,10 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         extra_body: Mapping[str, object] | None | Unchanged = ...,
         max_requests: int | Unchanged = ...,
         automatic_cache_breakpoints: bool | None | Unchanged = ...,
-    ) -> LLM[OutputT, None]: ...
+    ) -> "LLM[CallOutputT, None]": ...
     @overload
     def bind(
-        self: LLM[OutputT, ToolManagerT],
+        self,
         *,
         response_format: Unchanged = ...,
         tools: Unchanged = ...,
@@ -465,7 +463,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         extra_body: Mapping[str, object] | None | Unchanged = ...,
         max_requests: int | Unchanged = ...,
         automatic_cache_breakpoints: bool | None | Unchanged = ...,
-    ) -> LLM[OutputT, ToolManagerT]: ...
+    ) -> Self: ...
     def bind(
         self,
         *,
@@ -481,7 +479,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         extra_body: Mapping[str, object] | None | Unchanged = UNCHANGED,
         max_requests: int | Unchanged = UNCHANGED,
         automatic_cache_breakpoints: bool | None | Unchanged = UNCHANGED,
-    ) -> LLM[BaseModel | str, ToolManager | None]:
+    ) -> "LLM[BaseModel | str, ToolManager | None]":
         """Return a new LLM, preserving every omitted setting.
 
         `tools=None` removes `ToolManager`.
@@ -700,20 +698,20 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
 
     @overload
     async def generate_one[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, None],
+        self: "LLM[CallOutputT, None]",
         generation_input: GenerationInput,
         *,
         timeout_seconds: float | None = ...,
     ) -> PlainGeneration[CallOutputT]: ...
     @overload
     async def generate_one[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_input: GenerationInput,
         *,
         timeout_seconds: float | None = ...,
     ) -> Generation[CallOutputT]: ...
     async def generate_one[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_input: GenerationInput,
         *,
         timeout_seconds: float | None = None,
@@ -791,7 +789,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
 
     @overload
     async def generate_many[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, None],
+        self: "LLM[CallOutputT, None]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         warm_cache: bool = ...,
@@ -799,7 +797,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
     ) -> list[PlainGeneration[CallOutputT]]: ...
     @overload
     async def generate_many[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManager],
+        self: "LLM[CallOutputT, ToolManager]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         warm_cache: bool = ...,
@@ -807,14 +805,14 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
     ) -> list[Generation[CallOutputT]]: ...
     @overload
     async def generate_many[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         warm_cache: bool = ...,
         max_working_seconds_per_input: float | None = ...,
     ) -> list[PlainGeneration[CallOutputT]] | list[Generation[CallOutputT]]: ...
     async def generate_many[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         warm_cache: bool = False,
@@ -858,7 +856,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
     # That is sound only because the caller holds the only reference to the returned `list`.
     @overload
     async def generate_many_records[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, None],
+        self: "LLM[CallOutputT, None]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         resume_path: Path | None = None,
@@ -868,7 +866,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
     ) -> list[PlainGenerationRecord[CallOutputT] | GenerationErrorRecord]: ...
     @overload
     async def generate_many_records[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManager],
+        self: "LLM[CallOutputT, ToolManager]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         resume_path: Path | None = None,
@@ -878,7 +876,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
     ) -> list[GenerationOutcomeRecord[CallOutputT]]: ...
     @overload
     async def generate_many_records[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         resume_path: Path | None = None,
@@ -890,7 +888,7 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
         | list[GenerationOutcomeRecord[CallOutputT]]
     ): ...
     async def generate_many_records[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_inputs: SequenceNotStr[GenerationInput],
         *,
         resume_path: Path | None = None,
@@ -1035,20 +1033,20 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
 
     @overload
     def stream_one[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, None],
+        self: "LLM[CallOutputT, None]",
         generation_input: GenerationInput,
         *,
         timeout_seconds: float | None = ...,
     ) -> StreamHandle[CallOutputT]: ...
     @overload
     def stream_one[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_input: GenerationInput,
         *,
         timeout_seconds: float | None = ...,
     ) -> StreamHandle[CallOutputT, ToolCallGeneration]: ...
     def stream_one[CallOutputT: str | BaseModel](
-        self: LLM[CallOutputT, ToolManagerT],
+        self: "LLM[CallOutputT, ToolManager | None]",
         generation_input: GenerationInput,
         *,
         timeout_seconds: float | None = None,
@@ -1072,11 +1070,6 @@ class LLM[OutputT: str | BaseModel = str, ToolManagerT: ToolManager | None = Non
             splits_on_tool_calls=self._splits_on_tool_calls,
             generation_started=partial(self._generation_started, messages, stream=True),
         )
-
-
-if not TYPE_CHECKING:
-    # get_type_hints resolves postponed method annotations in the module namespace.
-    OutputT, ToolManagerT = LLM.__type_params__
 
 
 @overload

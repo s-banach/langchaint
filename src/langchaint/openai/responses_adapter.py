@@ -60,10 +60,10 @@ from langchaint.adapter import (
     ToolChoice,
     _RejectedMessagesError,
     narrowed_request_params,
-    prepared_request_fields,
     reject_extra_body_keys_the_adapter_populates,
     request_params_json,
     validated_provider_executed_tool_types,
+    without_omitted_fields,
 )
 from langchaint.billing.pricing import (
     ProviderBilling,
@@ -967,12 +967,13 @@ class _BoundOpenAIResponses(BoundAdapter):
         charged_provider_executed_tools: bool,
     ) -> None:
         self._adapter = adapter
+        self._client = adapter.client
         self._precomputed_fields = precomputed_fields
         self._charged_provider_executed_tools = charged_provider_executed_tools
 
     @override
     def config_fingerprint_data(self) -> Mapping[str, object]:
-        return prepared_request_fields(self._precomputed_fields, omitted_class=Omit)
+        return without_omitted_fields(vars(self._precomputed_fields), omitted_class=Omit)
 
     @override
     def billing_from_raw(self, raw: BaseModel) -> ProviderBilling:
@@ -1025,7 +1026,7 @@ class _BoundOpenAIResponses(BoundAdapter):
         """
         params = narrowed_request_params(request_params, _OpenAIResponsesRequestParams)
         precomputed = params.precomputed
-        manager = self._adapter.client.responses.stream(
+        manager = self._client.responses.stream(
             model=precomputed.model,
             instructions=precomputed.instructions,
             max_output_tokens=precomputed.max_output_tokens,

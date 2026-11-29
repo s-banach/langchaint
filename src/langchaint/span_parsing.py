@@ -735,17 +735,17 @@ def llm_from_otel[OutputT: str | BaseModel, ToolManagerT: ToolManager | None](
     system_prompt = system_prompt_from_otel(otel_chat_span)
     _require_matching_response_format(otel_chat_span.output_type, llm.response_format)
     captured_tool_schemas = tool_schemas_from_otel(otel_chat_span)
-    llm = llm.bind(
+    caller_tool_schemas = llm.binding.tool_schemas
+    if captured_tool_schemas is not None and captured_tool_schemas != caller_tool_schemas:
+        raise OtelToLangchaintConversionError(
+            f"{TOOL_DEFINITIONS} {otel_chat_span.tool_definitions!r} converts to {captured_tool_schemas!r}, which differs from caller tool schemas {caller_tool_schemas!r}"
+        )
+    return llm.bind(
         system_prompt=system_prompt,
         max_completion_tokens=otel_chat_span.request_max_tokens,
         reasoning_level=otel_chat_span.request_reasoning_level,
         temperature=otel_chat_span.request_temperature,
     )
-    if captured_tool_schemas is not None and captured_tool_schemas != llm.binding.tool_schemas:
-        raise OtelToLangchaintConversionError(
-            f"{TOOL_DEFINITIONS} {otel_chat_span.tool_definitions!r} converts to {captured_tool_schemas!r}, which differs from caller tool schemas {llm.binding.tool_schemas!r}"
-        )
-    return llm
 
 
 def _supported_output_type(output_type: str | None) -> Literal["text", "json"]:

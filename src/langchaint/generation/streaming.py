@@ -265,14 +265,14 @@ class StreamHandle[OutputT, ToolCallGenerationT: ToolCallGeneration = Never]:
         self.abandoned = AbandonedStreamRecord(request_history=request_history)
         self._end_operation(self.abandoned)
 
-    async def _exit_admission(self) -> None:
+    def _exit_admission(self) -> None:
         """Return the held permit. Repeated calls do nothing."""
         if self._admission is None:
             return
         admission, self._admission = self._admission, None
-        _ = await admission.__aexit__(None, None, None)
+        admission.release()
 
-    async def _request_failure_exiting_admission(self, exc: Exception) -> RequestFailure:
+    def _request_failure_exiting_admission(self, exc: Exception) -> RequestFailure:
         """Record the failure before releasing admission, so its quota pause starts first.
 
         Assembly failures can arrive after iteration returned admission.
@@ -293,7 +293,7 @@ class StreamHandle[OutputT, ToolCallGenerationT: ToolCallGeneration = Never]:
                     _request_failure_of(exc, self._adapter.request_failure)
                 )
             finally:
-                await self._exit_admission()
+                self._exit_admission()
         return request_failure
 
     async def _close_stream_with_billing(self) -> None:
@@ -321,7 +321,7 @@ class StreamHandle[OutputT, ToolCallGenerationT: ToolCallGeneration = Never]:
                     ),
                 )
         finally:
-            await self._exit_admission()
+            self._exit_admission()
 
     async def _backoff_or_exhaust(self, exc: Exception, request_failure: RequestFailure) -> None:
         """Wait before retrying an open failure unless the request limit is reached.
@@ -373,7 +373,7 @@ class StreamHandle[OutputT, ToolCallGenerationT: ToolCallGeneration = Never]:
                     request_params, request_count=self._ledger.request_count
                 )
             except Exception as exc:
-                request_failure = await self._request_failure_exiting_admission(exc)
+                request_failure = self._request_failure_exiting_admission(exc)
                 if request_failure.kind != "transient":
                     raise _terminal_generation_error(
                         request_failure.kind,
@@ -436,12 +436,12 @@ class StreamHandle[OutputT, ToolCallGenerationT: ToolCallGeneration = Never]:
         except StopAsyncIteration:
             if self._ended_at_monotonic_seconds is None:
                 self._ended_at_monotonic_seconds = time.monotonic()
-            await self._exit_admission()
+            self._exit_admission()
             raise
         except Exception as exc:  # noqa: BLE001 (every failure of an open stream settles its request)
             raise await self._error_after_stream_failure(exc, stage="iteration")  # noqa: B904 (the returned error already holds its cause)
         except BaseException:
-            await self._exit_admission()
+            self._exit_admission()
             raise
         self._ledger.stamp_first_item()
         return item
@@ -456,7 +456,7 @@ class StreamHandle[OutputT, ToolCallGenerationT: ToolCallGeneration = Never]:
         """
         self._state = "finished"
         try:
-            request_failure = await self._request_failure_exiting_admission(exc)
+            request_failure = self._request_failure_exiting_admission(exc)
             if request_failure.kind != "transient":
                 error = _terminal_generation_error(
                     request_failure.kind,

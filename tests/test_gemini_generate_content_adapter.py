@@ -47,6 +47,7 @@ from langchaint.adapter import (
     Binding,
     BoundAdapter,
     ProviderBilling,
+    Refusal,
     RejectedMessages,
     RequestFailure,
     RequestParams,
@@ -1493,6 +1494,64 @@ def test_assembly_preserves_candidate_metadata_and_ignores_empty_trailing_metada
             continuation_token=b"tok",
         )
     ]
+
+
+def test_assembly_merges_split_grounding_metadata_and_keeps_blocked_streams_without_candidates() -> (
+    None
+):
+    chunk = types.GroundingChunk(web=types.GroundingChunkWeb(uri="https://example.com"))
+    chunks = [
+        types.GenerateContentResponse(
+            candidates=[
+                types.Candidate(
+                    content=types.Content(role="model", parts=[types.Part(text="ans")]),
+                    grounding_metadata=types.GroundingMetadata(web_search_queries=["weather"]),
+                )
+            ]
+        ),
+        types.GenerateContentResponse(
+            candidates=[
+                types.Candidate(
+                    content=types.Content(role="model", parts=[types.Part(text="wer")]),
+                    finish_reason=types.FinishReason.STOP,
+                    grounding_metadata=types.GroundingMetadata(grounding_chunks=[chunk]),
+                )
+            ]
+        ),
+    ]
+    assembled = assembled_response(chunks)
+    assert assembled.candidates == [
+        types.Candidate(
+            content=types.Content(role="model", parts=[types.Part(text="answer")]),
+            finish_reason=types.FinishReason.STOP,
+            grounding_metadata=types.GroundingMetadata(
+                web_search_queries=["weather"],
+                grounding_chunks=[chunk],
+            ),
+        )
+    ]
+
+    blocked = assembled_response([
+        types.GenerateContentResponse(
+            candidates=[
+                types.Candidate(
+                    safety_ratings=[
+                        types.SafetyRating(
+                            category=types.HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+                            probability=types.HarmProbability.HIGH,
+                        )
+                    ]
+                )
+            ],
+            prompt_feedback=types.GenerateContentResponsePromptFeedback(
+                block_reason=types.BlockedReason.SAFETY
+            ),
+        )
+    ])
+    assert blocked.candidates is None
+    assert _adapter().bind_text(_binding()).interpret(blocked) == Refusal(
+        assistant_message=AssistantMessage(content=())
+    )
 
 
 def test_combined_tools_stream_without_afc_warning(caplog: pytest.LogCaptureFixture) -> None:

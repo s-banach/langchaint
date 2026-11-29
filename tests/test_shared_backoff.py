@@ -509,6 +509,23 @@ def test_a_multiplier_just_above_one_decays_without_a_clamp() -> None:
     assert 1.0 <= shared_backoff._wait_ceiling < 60.0
 
 
+def test_admission_release_is_idempotent_and_safe_before_entry() -> None:
+    async def scenario() -> None:
+        shared_backoff = _shared_backoff(max_concurrent_requests=1)
+        admission = shared_backoff.admitted()
+        admission.release()
+        assert _all_permits_free(shared_backoff)
+
+        async with admission:
+            assert shared_backoff._permits_held == 1
+            admission.release()
+            assert _all_permits_free(shared_backoff)
+            admission.release()
+        assert _all_permits_free(shared_backoff)
+
+    run_with_timeout(scenario())
+
+
 def test_private_backoff_ceilings_grow_to_the_cap() -> None:
     """Each wait lies under the ceiling in force before it, and the ceiling then grows one step."""
     private_backoff = PrivateBackoff(

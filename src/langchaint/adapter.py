@@ -8,7 +8,7 @@ from abc import ABC, abstractmethod
 from collections import Counter
 from collections.abc import AsyncIterator, Callable, Mapping, Sequence
 from copy import deepcopy
-from dataclasses import asdict, dataclass, fields, is_dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from typing import ClassVar, Literal, NamedTuple
 
 from pydantic import BaseModel
@@ -631,20 +631,11 @@ def request_params_json(request_params: RequestParams, *, omitted_class: type) -
     )
 
 
-def prepared_request_fields(config: object, *, omitted_class: type) -> dict[str, object]:
-    """Return the bound request fields from a provider's configuration dataclass.
-
-    Raises:
-        TypeError: `config` is not a dataclass instance.
-    """
-    if not is_dataclass(config) or isinstance(config, type):
-        raise TypeError("config must be a dataclass instance")
-    prepared: dict[str, object] = {}
-    for field in fields(config):
-        value: object = getattr(config, field.name)
-        if not isinstance(value, omitted_class):
-            prepared[field.name] = value
-    return deepcopy(prepared)
+def without_omitted_fields(
+    fields: Mapping[str, object], *, omitted_class: type
+) -> dict[str, object]:
+    """Return `fields` without entries whose value is an instance of `omitted_class`."""
+    return {key: value for key, value in fields.items() if not isinstance(value, omitted_class)}
 
 
 def _without_omitted(value: object, omitted_class: type) -> object:

@@ -1007,6 +1007,18 @@ def _request_body_sent(
     return decoded_body
 
 
+def test_config_fingerprint_rejects_cyclic_extra_body_and_nested_omit() -> None:
+    cyclic: dict[str, object] = {}
+    cyclic["self"] = cyclic
+    cyclic_llm = llm_from_adapter(_adapter(), extra_body=cyclic)
+    with pytest.raises(TypeError, match="Circular reference"):
+        _ = cyclic_llm.config_fingerprint()
+
+    nested_omit_llm = llm_from_adapter(_adapter(), extra_body={"nested": {"a": openai.omit}})
+    with pytest.raises(TypeError, match="Omit"):
+        _ = nested_omit_llm.config_fingerprint()
+
+
 def test_the_request_sends_the_bound_tools_include_and_extra_body() -> None:
     def bind(adapter: OpenAIResponsesAdapter) -> BoundAdapter:
         vector_store_ids = ["store-1"]

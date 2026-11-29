@@ -32,7 +32,7 @@ class _Answer(BaseModel):
             "claude-sonnet-5", max_completion_tokens=128, system_prompt="rules", max_requests=2
         ),
         lambda: Gemini(client=genai.Client(api_key="offline")).llm(
-            "gemini-3.6-flash", system_prompt="rules", max_requests=2
+            "gemini-4-hydrogen", system_prompt="rules", max_requests=2
         ),
         lambda: DeepSeek(
             client=AsyncOpenAI(api_key="offline", base_url="https://api.deepseek.com")

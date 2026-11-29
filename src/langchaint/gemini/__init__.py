@@ -15,7 +15,7 @@ Responses from traffic types without rates cost NaN.
 Token prices use USD per one million tokens.
 Google Search prices use USD per query.
 Google Maps prices use USD per query.
-Source: https://ai.google.dev/gemini-api/docs/pricing, read 2026-08-03.
+Source: https://ai.google.dev/gemini-api/docs/pricing, read 2026-11-29.
 Maps source: https://ai.google.dev/gemini-api/docs/maps-grounding.
 Recheck the sources before relying on a table.
 `GEMINI_PRICING` carries text, image, and video rates.
@@ -40,7 +40,6 @@ from collections.abc import Mapping, Sequence
 from pydantic import BaseModel
 
 from langchaint.adapter import ToolChoice
-from langchaint.billing.pricing import LongContextPricing
 from langchaint.common.messages import TextPart
 from langchaint.concurrency.shared_backoff import SharedBackoff
 from langchaint.gemini.generate_content_adapter import (
@@ -56,60 +55,46 @@ from langchaint.generation.observer import Observer
 from langchaint.tools import ToolManager, ToolSequence
 
 type GeminiModelId = Literal[
-    "gemini-3.6-flash",
-    "gemini-3.5-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.1-pro-preview",
+    "gemini-4-carbon",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gemini-4-hydrogen",
 ]
 """Model identifiers with public prices in GEMINI_PRICING."""
 
 GEMINI_PRICING: dict[GeminiModelId, GeminiPricingTable] = {
-    "gemini-3.6-flash": GeminiPricingTable(
+    "gemini-4-carbon": GeminiPricingTable(
         on_demand=GeminiRates(
-            input_tokens_cache_none=1.50,
-            input_tokens_cache_read=0.15,
-            output_tokens=7.50,
-        ),
-        google_search_usd_per_query=0.014,
-        google_maps_usd_per_query=0.014,
-    ),
-    "gemini-3.5-flash": GeminiPricingTable(
-        on_demand=GeminiRates(
-            input_tokens_cache_none=1.50,
-            input_tokens_cache_read=0.15,
-            output_tokens=9.00,
-        ),
-        google_search_usd_per_query=0.014,
-        google_maps_usd_per_query=0.014,
-    ),
-    # The pricing page lists no cache-read price for gemini-3.5-flash-lite, so the rate is NaN.
-    "gemini-3.5-flash-lite": GeminiPricingTable(
-        on_demand=GeminiRates(
-            input_tokens_cache_none=0.30,
-            input_tokens_cache_read=float("nan"),
-            output_tokens=2.50,
-        ),
-        google_search_usd_per_query=0.014,
-        google_maps_usd_per_query=0.014,
-    ),
-    "gemini-3.1-flash-lite": GeminiPricingTable(
-        on_demand=GeminiRates(
-            input_tokens_cache_none=0.25,
-            input_tokens_cache_read=0.025,
-            output_tokens=1.50,
-        ),
-        google_search_usd_per_query=0.014,
-        google_maps_usd_per_query=0.014,
-    ),
-    "gemini-3.1-pro-preview": GeminiPricingTable(
-        on_demand=GeminiRates(
-            input_tokens_cache_none=2.00,
+            input_tokens_cache_none=4.00,
             input_tokens_cache_read=0.20,
-            output_tokens=12.00,
+            output_tokens=20.00,
         ),
-        long_context=LongContextPricing(
-            prompt_tokens_above=200_000, input_multiplier=2.0, output_multiplier=1.5
+        google_search_usd_per_query=0.014,
+        google_maps_usd_per_query=0.014,
+    ),
+    "gemini-4-argon": GeminiPricingTable(
+        on_demand=GeminiRates(
+            input_tokens_cache_none=4.00,
+            input_tokens_cache_read=0.20,
+            output_tokens=20.00,
+        ),
+        google_search_usd_per_query=0.014,
+        google_maps_usd_per_query=0.014,
+    ),
+    "gemini-4-neon": GeminiPricingTable(
+        on_demand=GeminiRates(
+            input_tokens_cache_none=3.00,
+            input_tokens_cache_read=0.15,
+            output_tokens=15.00,
+        ),
+        google_search_usd_per_query=0.014,
+        google_maps_usd_per_query=0.014,
+    ),
+    "gemini-4-hydrogen": GeminiPricingTable(
+        on_demand=GeminiRates(
+            input_tokens_cache_none=1.50,
+            input_tokens_cache_read=0.075,
+            output_tokens=7.50,
         ),
         google_search_usd_per_query=0.014,
         google_maps_usd_per_query=0.014,

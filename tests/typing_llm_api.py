@@ -177,7 +177,7 @@ def reject_contextual_output(
     wrong_anthropic_bedrock: _TokenLimitedFactory[
         Literal["anthropic.claude-sonnet-5"], LLM[Answer]
     ] = anthropic_bedrock.llm  # pyrefly: ignore[bad-assignment]
-    wrong_gemini: Callable[[Literal["gemini-3.6-flash"]], LLM[Answer]] = gemini.llm  # pyrefly: ignore[bad-assignment]
+    wrong_gemini: Callable[[Literal["gemini-4-hydrogen"]], LLM[Answer]] = gemini.llm  # pyrefly: ignore[bad-assignment]
     wrong_deepseek: Callable[[Literal["deepseek-v4-flash"]], LLM[Answer]] = deepseek.llm  # pyrefly: ignore[bad-assignment]
     wrong_adapter: Callable[[Adapter], LLM[Answer]] = llm_from_adapter  # pyrefly: ignore[bad-assignment]
     wrong_direct: LLM[Answer] = openai.llm("gpt-5.6-terra")  # pyrefly: ignore[bad-assignment]
@@ -345,17 +345,17 @@ def anthropic_bedrock_inference[T: str | BaseModel](
 def gemini_inference[T: str | BaseModel](
     provider: Gemini, output: type[T], tools: ToolManager
 ) -> LLM[T, ToolManager]:
-    text = provider.llm("gemini-3.6-flash")
+    text = provider.llm("gemini-4-hydrogen")
     assert_type(text, LLM[str, None])
-    assert_type(provider.llm("gemini-3.6-flash", tools=[]), LLM[str, ToolManager])
-    assert_type(provider.llm("gemini-3.6-flash", response_format=Answer), LLM[Answer, None])
+    assert_type(provider.llm("gemini-4-hydrogen", tools=[]), LLM[str, ToolManager])
+    assert_type(provider.llm("gemini-4-hydrogen", response_format=Answer), LLM[Answer, None])
     assert_type(
-        provider.llm("gemini-3.6-flash", response_format=Answer, tools=tools),
+        provider.llm("gemini-4-hydrogen", response_format=Answer, tools=tools),
         LLM[Answer, ToolManager],
     )
-    generic = provider.llm("gemini-3.6-flash", response_format=output, tools=tools)
+    generic = provider.llm("gemini-4-hydrogen", response_format=output, tools=tools)
     assert_type(generic, LLM[T, ToolManager])
-    assert_type(provider.llm("gemini-3.6-flash", response_format=output), LLM[T, None])
+    assert_type(provider.llm("gemini-4-hydrogen", response_format=output), LLM[T, None])
     return generic
 
 

@@ -109,7 +109,7 @@ def test_anthropic_llm_wires_model_and_pricing() -> None:
 
 
 def test_gemini_llm_wires_model_and_pricing() -> None:
-    model = "gemini-3.5-flash"
+    model = "gemini-4-hydrogen"
     llm = Gemini(client=genai.Client(api_key="offline", vertexai=False)).llm(model)
     adapter = llm.adapter
     assert isinstance(adapter, GeminiGenerateContentAdapter)
@@ -155,7 +155,7 @@ def test_openai_llm_honors_a_stated_flag_on_a_cataloged_id() -> None:
     assert adapter.supports_prompt_cache_options is False
 
 
-@pytest.mark.parametrize("model", ["gemini-3.5-flash", "gemini-next-preview"])
+@pytest.mark.parametrize("model", ["gemini-4-hydrogen", "gemini-next-preview"])
 def test_gemini_llm_uses_stated_pricing(model: str) -> None:
     custom_rates = GeminiRates(
         input_tokens_cache_none=2.0,
@@ -180,13 +180,13 @@ def test_gemini_llm_uses_stated_pricing(model: str) -> None:
 
 def test_gemini_llm_raises_on_a_vertex_client() -> None:
     with pytest.raises(ValueError, match=r"contradicts client\.vertexai=True"):
-        _ = Gemini(client=genai.Client(api_key="offline", vertexai=True)).llm("gemini-3.5-flash")
+        _ = Gemini(client=genai.Client(api_key="offline", vertexai=True)).llm("gemini-4-hydrogen")
 
 
 def test_the_gemini_adapter_accepts_a_vertex_client_under_its_own_name() -> None:
     adapter = GeminiGenerateContentAdapter(
         client=genai.Client(api_key="offline", vertexai=True),
-        model="gemini-3.5-flash",
+        model="gemini-4-hydrogen",
         pricing=_ARBITRARY_GEMINI_PRICING,
         provider_name="gcp.vertex_ai",
     )
@@ -199,15 +199,15 @@ def test_gemini_shares_backoff() -> None:
         client=genai.Client(api_key="offline", vertexai=False), shared_backoff=shared_backoff
     )
     llm = gemini.llm(
-        "gemini-3.5-flash",
+        "gemini-4-hydrogen",
         service_tier="flex",
     )
     adapter = llm.adapter
     assert isinstance(adapter, GeminiGenerateContentAdapter)
     assert adapter.service_tier == "flex"
     assert llm.shared_backoff is shared_backoff
-    assert gemini.llm("gemini-3.1-pro-preview").shared_backoff is shared_backoff
-    defaulted = gemini.llm("gemini-3.5-flash")
+    assert gemini.llm("gemini-4-neon").shared_backoff is shared_backoff
+    defaulted = gemini.llm("gemini-4-hydrogen")
     defaulted_adapter = defaulted.adapter
     assert isinstance(defaulted_adapter, GeminiGenerateContentAdapter)
     assert defaulted_adapter.service_tier is None
@@ -527,7 +527,7 @@ def test_cache_ttl_lands_on_the_adapter() -> None:
         (
             lambda: (
                 Gemini(client=genai.Client(api_key="offline", vertexai=False))
-                .llm("gemini-3.5-flash")
+                .llm("gemini-4-hydrogen")
                 .adapter
             ),
             "gcp.gemini",

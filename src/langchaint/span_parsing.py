@@ -136,14 +136,14 @@ class OtelTextPart(OtelStructuredModel):
     """An OTel text part."""
 
     type: Literal["text"]
-    content: str
+    content: str | None = None
 
 
 class OtelBlobPart(OtelStructuredModel):
     """An OTel blob part."""
 
     type: Literal["blob"]
-    modality: str
+    modality: str | None = None
     content: str | None = None
     mime_type: str | None = None
 
@@ -152,8 +152,8 @@ class OtelFilePart(OtelStructuredModel):
     """An OTel file part."""
 
     type: Literal["file"]
-    modality: str
-    file_id: str
+    modality: str | None = None
+    file_id: str | None = None
     mime_type: str | None = None
 
 
@@ -161,8 +161,8 @@ class OtelUriPart(OtelStructuredModel):
     """An OTel URI part."""
 
     type: Literal["uri"]
-    modality: str
-    uri: str
+    modality: str | None = None
+    uri: str | None = None
     mime_type: str | None = None
 
 
@@ -170,14 +170,14 @@ class OtelReasoningPart(OtelStructuredModel):
     """An OTel reasoning part."""
 
     type: Literal["reasoning"]
-    content: str
+    content: str | None = None
 
 
 class OtelTranscriptionPart(OtelStructuredModel):
     """An OTel transcript of spoken audio."""
 
     type: Literal["transcription"]
-    content: str
+    content: str | None = None
 
 
 class OtelCompactionPart(OtelStructuredModel):
@@ -192,7 +192,7 @@ class OtelToolCallPart(OtelStructuredModel):
     """An OTel tool call part."""
 
     type: Literal["tool_call"]
-    name: str
+    name: str | None = None
     id: str | None = None
     arguments: JsonValue = None
 
@@ -205,7 +205,7 @@ class OtelToolCallResponsePart(OtelStructuredModel):
     """
 
     type: Literal["tool_call_response"]
-    response: JsonValue
+    response: JsonValue = None
     id: str | None = None
     is_error: JsonValue = False
 
@@ -223,8 +223,8 @@ class OtelServerToolCallPart(OtelStructuredModel):
     """An OTel server tool call part."""
 
     type: Literal["server_tool_call"]
-    name: str
-    server_tool_call: OtelGenericObject
+    name: str | None = None
+    server_tool_call: OtelGenericObject | None = None
     id: str | None = None
 
 
@@ -232,7 +232,7 @@ class OtelServerToolCallResponsePart(OtelStructuredModel):
     """An OTel server tool response part."""
 
     type: Literal["server_tool_call_response"]
-    server_tool_call_response: OtelGenericObject
+    server_tool_call_response: OtelGenericObject | None = None
     id: str | None = None
 
 
@@ -284,16 +284,16 @@ type OtelSystemInstructionPart = Annotated[
 class OtelInputMessage(OtelStructuredModel):
     """An OTel input message that accepts provider-defined roles."""
 
-    role: str
-    parts: Annotated[tuple[OtelMessagePart, ...], Field(strict=False)]
+    role: str | None = None
+    parts: tuple[OtelMessagePart, ...] | None = Field(default=None, strict=False)
     name: str | None = None
 
 
 class OtelOutputMessage(OtelStructuredModel):
     """An OTel output message that accepts provider-defined roles and finish reasons."""
 
-    role: str
-    parts: Annotated[tuple[OtelMessagePart, ...], Field(strict=False)]
+    role: str | None = None
+    parts: tuple[OtelMessagePart, ...] | None = Field(default=None, strict=False)
     finish_reason: str | None = None
     name: str | None = None
 
@@ -302,7 +302,7 @@ class OtelFunctionTool(OtelStructuredModel):
     """An OTel function definition with optional draft-07 JSON Schema parameters."""
 
     type: Literal["function"] = "function"
-    name: str
+    name: str | None = None
     description: str | None = None
     parameters: Draft7Schema | None = None
 
@@ -311,7 +311,7 @@ class OtelGenericTool(OtelStructuredModel):
     """A fallback OTel tool definition."""
 
     type: str
-    name: str
+    name: str | None = None
 
 
 # The OTel schema requires `type`, but OpenLLMetry omits it on tool definitions.
@@ -371,6 +371,7 @@ class OtelChatSpan(_OtelSpan):
         default=None, alias="gen_ai.request.reasoning.level"
     )
     request_seed: int | None = Field(default=None, alias="gen_ai.request.seed")
+    request_service_tier: str | None = Field(default=None, alias="gen_ai.request.service_tier")
     request_stop_sequences: StringTuple | None = Field(
         default=None, alias="gen_ai.request.stop_sequences"
     )
@@ -385,6 +386,7 @@ class OtelChatSpan(_OtelSpan):
     )
     response_id: str | None = Field(default=None, alias="gen_ai.response.id")
     response_model: str | None = Field(default=None, alias="gen_ai.response.model")
+    response_service_tier: str | None = Field(default=None, alias="gen_ai.response.service_tier")
     response_time_to_first_chunk: FiniteFloat | None = Field(
         default=None, alias="gen_ai.response.time_to_first_chunk"
     )
@@ -446,12 +448,6 @@ class OtelChatSpan(_OtelSpan):
         default=None, alias="azure.resource_provider.namespace"
     )
     openai_api_type: str | None = Field(default=None, alias="openai.api.type")
-    openai_request_service_tier: str | None = Field(
-        default=None, alias="openai.request.service_tier"
-    )
-    openai_response_service_tier: str | None = Field(
-        default=None, alias="openai.response.service_tier"
-    )
     openai_response_system_fingerprint: str | None = Field(
         default=None, alias="openai.response.system_fingerprint"
     )
@@ -524,6 +520,13 @@ def parse_otel_execute_tool(span_attributes: dict[str, JsonValue]) -> OtelExecut
     return OtelExecuteToolSpan.model_validate(span_attributes)
 
 
+def _text_part_from_otel(part: OtelTextPart) -> TextPart:
+    _require_no_additional_properties(part)
+    if part.content is None:
+        raise _unsupported(part, "text without content")
+    return TextPart(text=part.content)
+
+
 def _system_prompt_from_parts(
     system_prompt_parts: tuple[OtelMessagePart, ...],
 ) -> tuple[TextPart, ...]:
@@ -532,8 +535,7 @@ def _system_prompt_from_parts(
     for part in system_prompt_parts:
         if not isinstance(part, OtelTextPart):
             raise _unsupported(part, "system instruction type")
-        _require_no_additional_properties(part)
-        converted.append(TextPart(text=part.content))
+        converted.append(_text_part_from_otel(part))
     return tuple(converted)
 
 
@@ -629,6 +631,8 @@ def tool_schemas_from_otel(otel_chat_span: OtelChatSpan) -> tuple[ToolSchema, ..
         if not isinstance(definition, OtelFunctionTool):
             raise _unsupported(definition, "tool definition type")
         _require_no_additional_properties(definition)
+        if definition.name is None:
+            raise _unsupported(definition, "function definition without name")
         if not isinstance(definition.parameters, dict):
             raise _unsupported(
                 definition,
@@ -666,7 +670,9 @@ def _assistant_message_from_output(message: OtelOutputMessage) -> AssistantMessa
     _require_message_metadata(message)
     if message.role != "assistant":
         raise _unsupported(message, "output message role")
-    return AssistantMessage(content=tuple(map(_assistant_part_from_otel, message.parts)))
+    return AssistantMessage(
+        content=tuple(map(_assistant_part_from_otel, _require_message_parts(message)))
+    )
 
 
 def output_messages_from_otel(
@@ -783,9 +789,13 @@ def _message_from_otel(message: OtelInputMessage) -> Message:
     _require_message_metadata(message)
     match message.role:
         case "user":
-            return UserMessage(content=tuple(map(_content_part_from_otel, message.parts)))
+            return UserMessage(
+                content=tuple(map(_content_part_from_otel, _require_message_parts(message)))
+            )
         case "assistant":
-            return AssistantMessage(content=tuple(map(_assistant_part_from_otel, message.parts)))
+            return AssistantMessage(
+                content=tuple(map(_assistant_part_from_otel, _require_message_parts(message)))
+            )
         case "tool":
             return _tool_message_from_otel(message)
         case _:
@@ -793,9 +803,10 @@ def _message_from_otel(message: OtelInputMessage) -> Message:
 
 
 def _tool_message_from_otel(message: OtelInputMessage) -> ToolMessage:
-    if len(message.parts) != 1 or not isinstance(message.parts[0], OtelToolCallResponsePart):
+    parts = _require_message_parts(message)
+    if len(parts) != 1 or not isinstance(parts[0], OtelToolCallResponsePart):
         raise _unsupported(message, "tool message parts")
-    part = message.parts[0]
+    part = parts[0]
     if part.id is None:
         raise _unsupported(part, "tool response without id")
     if not isinstance(part.is_error, bool):
@@ -814,12 +825,13 @@ def _tool_message_from_otel(message: OtelInputMessage) -> ToolMessage:
 
 def _assistant_part_from_otel(part: OtelMessagePart) -> TextPart | ToolCall:
     if isinstance(part, OtelTextPart):
-        _require_no_additional_properties(part)
-        return TextPart(text=part.content)
+        return _text_part_from_otel(part)
     if isinstance(part, OtelToolCallPart):
         _require_no_additional_properties(part)
         if part.id is None:
             raise _unsupported(part, "tool call without id")
+        if part.name is None:
+            raise _unsupported(part, "tool call without name")
         # `OtelObserver` records argument text that is not JSON as a JSON string.
         # A string therefore records either that text or a JSON string, and determines no `args_json`.
         if isinstance(part.arguments, str):
@@ -833,9 +845,9 @@ def _assistant_part_from_otel(part: OtelMessagePart) -> TextPart | ToolCall:
 
 
 def _content_part_from_otel(part: OtelMessagePart) -> ContentPart:
-    _require_no_additional_properties(part)
     if isinstance(part, OtelTextPart):
-        return TextPart(text=part.content)
+        return _text_part_from_otel(part)
+    _require_no_additional_properties(part)
     if isinstance(part, OtelBlobPart):
         if part.content is None:
             raise _unsupported(part, "blob without content")
@@ -851,8 +863,18 @@ def _content_part_from_otel(part: OtelMessagePart) -> ContentPart:
             return AudioPart(data=data, media_type=part.mime_type)
         raise _unsupported(part, "blob modality")
     if isinstance(part, OtelUriPart) and part.modality == "image":
+        if part.uri is None:
+            raise _unsupported(part, "image uri without uri")
         return ImageUrlPart(url=part.uri, media_type=part.mime_type)
     raise _unsupported(part, "user content part type")
+
+
+def _require_message_parts(
+    message: OtelInputMessage | OtelOutputMessage,
+) -> tuple[OtelMessagePart, ...]:
+    if message.parts is None:
+        raise _unsupported(message, "message without parts")
+    return message.parts
 
 
 def _require_message_metadata(message: OtelInputMessage | OtelOutputMessage) -> None:

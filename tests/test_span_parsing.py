@@ -215,6 +215,7 @@ def test_preserves_known_and_generic_additional_properties() -> None:
         })
     )
     assert parsed.input_messages is not None
+    assert parsed.input_messages[0].parts is not None
     text_part, generic_part = parsed.input_messages[0].parts
     assert isinstance(text_part, OtelTextPart)
     assert text_part.additional_properties == {"langchain.x.y.z": 42}
@@ -240,6 +241,7 @@ def test_preserves_a_raw_additional_properties_property() -> None:
         })
     )
     assert parsed.input_messages is not None
+    assert parsed.input_messages[0].parts is not None
     part = parsed.input_messages[0].parts[0]
     assert isinstance(part, OtelTextPart)
     assert part.additional_properties == {"additional_properties": {"vendor": 1}}
@@ -312,6 +314,7 @@ def test_parsing_succeeds_before_unsupported_conversion_fails() -> None:
         })
     )
     assert parsed.input_messages is not None
+    assert parsed.input_messages[0].parts is not None
     assert isinstance(parsed.input_messages[0].parts[0], OtelReasoningPart)
     with pytest.raises(OtelToLangchaintConversionError, match="assistant part type"):
         _ = generation_input_from_otel(parsed)
@@ -450,7 +453,9 @@ def test_rejects_system_message_position_and_cardinality(
 @pytest.mark.parametrize(
     ("system_message", "error_match"),
     [
+        ({"role": "system"}, "role='system' message without parts"),
         ({"role": "system", "parts": []}, "role='system' message without parts"),
+        ({"role": "system", "parts": [{"type": "text"}]}, "text without content"),
         (
             {
                 "role": "system",
@@ -617,7 +622,9 @@ def test_reconstruction_rejects_a_different_llm_identity(
 @pytest.mark.parametrize(
     "parts",
     [
+        [{"type": "text"}],
         [{"type": "tool_call", "name": "lookup", "arguments": {}}],
+        [{"type": "tool_call", "id": "call1", "arguments": {}}],
         [{"type": "tool_call", "id": "call1", "name": "lookup", "arguments": '{"query": '}],
         [{"type": "provider_part", "value": 1}],
     ],
@@ -645,6 +652,8 @@ def test_output_message_conversion_error_excludes_generated_content() -> None:
 @pytest.mark.parametrize(
     "message",
     [
+        {"parts": [{"type": "text", "content": "done"}]},
+        {"role": "assistant"},
         {"role": "user", "parts": [{"type": "text", "content": "done"}]},
         {
             "role": "assistant",
@@ -664,6 +673,54 @@ def test_output_messages_reject_unsupported_metadata(
     span = _generation_chat_span({"gen_ai.output.messages": [message]})
     with pytest.raises(OtelToLangchaintConversionError):
         _ = output_messages_from_otel(span)
+
+
+@pytest.mark.parametrize(
+    ("message", "error_match"),
+    [
+        ({"parts": [{"type": "text", "content": "Hi"}]}, "input message role"),
+        ({"role": "user"}, "message without parts"),
+        ({"role": "assistant"}, "message without parts"),
+        ({"role": "tool"}, "message without parts"),
+        ({"role": "user", "parts": [{"type": "text"}]}, "text without content"),
+        (
+            {
+                "role": "user",
+                "parts": [
+                    {"type": "blob", "mime_type": "image/png", "content": "aW1hZ2U="},
+                ],
+            },
+            "blob modality",
+        ),
+        (
+            {"role": "user", "parts": [{"type": "uri", "modality": "image"}]},
+            "image uri without uri",
+        ),
+        (
+            {"role": "tool", "parts": [{"type": "tool_call_response", "id": "call-1"}]},
+            "tool response value",
+        ),
+    ],
+)
+def test_input_messages_reject_missing_required_fields(
+    message: dict[str, JsonValue], error_match: str
+) -> None:
+    span = parse_otel_chat(_chat_span({"gen_ai.input.messages": [message]}))
+    with pytest.raises(OtelToLangchaintConversionError, match=error_match):
+        _ = generation_input_from_otel(span)
+
+
+def test_conversions_reject_missing_system_text_content_and_function_name() -> None:
+    span = parse_otel_chat(
+        _chat_span({
+            "gen_ai.system_instructions": [{"type": "text"}],
+            "gen_ai.tool.definitions": [{"type": "function", "parameters": {"type": "object"}}],
+        })
+    )
+    with pytest.raises(OtelToLangchaintConversionError, match="text without content"):
+        _ = system_prompt_from_otel(span)
+    with pytest.raises(OtelToLangchaintConversionError, match="function definition without name"):
+        _ = tool_schemas_from_otel(span)
 
 
 def test_output_messages_reject_part_additional_properties() -> None:

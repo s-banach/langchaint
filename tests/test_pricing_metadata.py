@@ -50,13 +50,13 @@ def _sample_openai_rates(multiplier: float = 1.0) -> TokenRates:
     )
 
 
-def test_openai_ultrafast_rates_are_selected() -> None:
-    """Keep pricing coverage independent of the installed openai SDK types."""
+def test_openai_service_tier_rates_are_selected() -> None:
+    default = _sample_openai_rates()
     ultrafast = _sample_openai_rates(3.0)
-    rates = OpenAIPricingTable(default=_sample_openai_rates(), ultrafast=ultrafast).rates_for(
-        service_tier="ultrafast", input_tokens_total=1
-    )
-    assert rates is ultrafast
+    table = OpenAIPricingTable(default=default, ultrafast=ultrafast)
+    assert table.rates_for(service_tier="ultrafast", input_tokens_total=1) is ultrafast
+    assert table.rates_for(service_tier="auto", input_tokens_total=1) is default
+    assert table.rates_for(service_tier=None, input_tokens_total=1) is default
 
 
 @pytest.mark.parametrize("service_tier", ["scale", "ultrafast"])

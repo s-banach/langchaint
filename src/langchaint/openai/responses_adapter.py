@@ -24,6 +24,7 @@ from openai.types.responses import (
     ResponseReasoningItem,
     ResponseTextConfigParam,
     ResponseUsage,
+    ServiceTier,
     ToolChoiceAllowedParam,
     ToolChoiceFunctionParam,
     ToolParam,
@@ -89,8 +90,6 @@ from langchaint.openai.shared import (
     _DEFAULT_TIER,
     _DISPOSITION_BY_ERROR_CODE,
     OpenAIPricingTable,
-    OpenAIResponsesServiceTier,
-    OpenAIServiceTier,
     _image_data_uri,
     _OpenAIGenerationAdapterBase,
     _priced_tier,
@@ -157,7 +156,7 @@ class _OpenAIResponsesPrecomputedFields:
     tool_choice: _WireToolChoice | Omit
     parallel_tool_calls: bool | Omit
     prompt_cache_options: PromptCacheOptions | Omit
-    service_tier: OpenAIResponsesServiceTier | Omit
+    service_tier: ServiceTier | Omit
     include: list[ResponseIncludable]
     text: ResponseTextConfigParam | Omit
     """The structured binding's JSON schema, omitted by the text binding."""
@@ -630,7 +629,7 @@ class OpenAIResponsesAdapter(_OpenAIGenerationAdapterBase):
         provider_name: str,
         supports_prompt_cache_options: bool,
         reasoning_summary: ReasoningSummary | None = None,
-        service_tier: OpenAIResponsesServiceTier | None = None,
+        service_tier: ServiceTier | None = None,
     ) -> None:
         """Store request and pricing configuration without sending a request.
 
@@ -664,7 +663,7 @@ class OpenAIResponsesAdapter(_OpenAIGenerationAdapterBase):
         self.pricing: OpenAIPricingTable = pricing
         self.supports_prompt_cache_options: bool = supports_prompt_cache_options
         self.reasoning_summary: ReasoningSummary | None = reasoning_summary
-        self.service_tier: OpenAIResponsesServiceTier | None = service_tier
+        self.service_tier: ServiceTier | None = service_tier
 
     def _precompute_fields(self, binding: Binding) -> _OpenAIResponsesPrecomputedFields:
         """Precompute request fields from the binding.
@@ -1034,8 +1033,7 @@ class _BoundOpenAIResponses(BoundAdapter):
             tool_choice=precomputed.tool_choice,
             parallel_tool_calls=precomputed.parallel_tool_calls,
             prompt_cache_options=precomputed.prompt_cache_options,
-            # The Responses service-tier vocabulary is wider than the openai 3.0.0 SDK literal.
-            service_tier=cast("OpenAIServiceTier | Omit", precomputed.service_tier),
+            service_tier=precomputed.service_tier,
             include=precomputed.include,
             text=precomputed.text,
             store=False,

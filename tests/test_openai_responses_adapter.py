@@ -35,6 +35,7 @@ from openai.types.responses import (
     ResponseReasoningTextDeltaEvent,
     ResponseReasoningTextDoneEvent,
     ResponseUsage,
+    ServiceTier,
 )
 from openai.types.responses.parsed_response import ParsedResponse
 from openai.types.responses.response import IncompleteDetails
@@ -83,7 +84,6 @@ from langchaint.conformance import PartWireConformance
 from langchaint.openai import (
     OpenAIPricingTable,
     OpenAIResponsesAdapter,
-    OpenAIResponsesServiceTier,
     ReasoningSummary,
 )
 from langchaint.openai.responses_adapter import (
@@ -691,7 +691,7 @@ def _adapter(
     provider_name: str = "openai",
     reasoning_summary: ReasoningSummary | None = None,
     supports_prompt_cache_options: bool = True,
-    service_tier: OpenAIResponsesServiceTier | None = None,
+    service_tier: ServiceTier | None = None,
 ) -> OpenAIResponsesAdapter:
     """Use a placeholder API key; request tests supply an offline HTTP transport."""
     return OpenAIResponsesAdapter(

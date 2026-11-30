@@ -77,7 +77,6 @@ from langchaint.common.messages import (
 )
 from langchaint.openai.shared import (
     OpenAIPricingTable,
-    OpenAIServiceTier,
     _image_data_uri,
     _OpenAIGenerationAdapterBase,
     _priced_tier,
@@ -86,6 +85,9 @@ from langchaint.openai.shared import (
     require_prompt_cache_options_support,
 )
 from langchaint.tools import ToolSchema
+
+type OpenAIServiceTier = Literal["auto", "default", "flex", "scale", "priority", "fast"]
+"""What a Chat Completions request may ask for (openai 3.60.0)."""
 
 type _WireToolChoice = (
     Literal["none", "auto", "required"]

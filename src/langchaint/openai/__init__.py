@@ -39,6 +39,7 @@ except ModuleNotFoundError as exc:
     ) from exc
 
 
+from openai.types.responses import ServiceTier
 from pydantic import BaseModel
 
 import langchaint
@@ -54,16 +55,15 @@ from langchaint.openai._generated_pricing import (
     OpenAIEmbeddingModelId,
     OpenAIModelId,
 )
-from langchaint.openai.chat_completions_adapter import OpenAIChatCompletionsAdapter
+from langchaint.openai.chat_completions_adapter import (
+    OpenAIChatCompletionsAdapter,
+    OpenAIServiceTier,
+)
 from langchaint.openai.responses_adapter import (
     OpenAIResponsesAdapter,
     ReasoningSummary,
 )
-from langchaint.openai.shared import (
-    OpenAIPricingTable,
-    OpenAIResponsesServiceTier,
-    OpenAIServiceTier,
-)
+from langchaint.openai.shared import OpenAIPricingTable
 from langchaint.tools import ToolManager, ToolSequence
 
 OPENAI_EMBEDDING_MODELS: frozenset[OpenAIEmbeddingModelId] = frozenset(
@@ -116,7 +116,7 @@ class OpenAI:
         pricing: OpenAIPricingTable | None = ...,
         supports_prompt_cache_options: bool | None = ...,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: ToolManager | ToolSequence,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -140,7 +140,7 @@ class OpenAI:
         pricing: OpenAIPricingTable | None = ...,
         supports_prompt_cache_options: bool | None = ...,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: None = ...,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -164,7 +164,7 @@ class OpenAI:
         pricing: OpenAIPricingTable | None = ...,
         supports_prompt_cache_options: bool | None = ...,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: ToolManager | ToolSequence,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -188,7 +188,7 @@ class OpenAI:
         pricing: OpenAIPricingTable | None = ...,
         supports_prompt_cache_options: bool | None = ...,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: None = ...,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -212,7 +212,7 @@ class OpenAI:
         pricing: OpenAIPricingTable,
         supports_prompt_cache_options: bool,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: ToolManager | ToolSequence,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -236,7 +236,7 @@ class OpenAI:
         pricing: OpenAIPricingTable,
         supports_prompt_cache_options: bool,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: None = ...,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -260,7 +260,7 @@ class OpenAI:
         pricing: OpenAIPricingTable,
         supports_prompt_cache_options: bool,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: ToolManager | ToolSequence,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -284,7 +284,7 @@ class OpenAI:
         pricing: OpenAIPricingTable,
         supports_prompt_cache_options: bool,
         reasoning_summary: ReasoningSummary | None = ...,
-        service_tier: OpenAIResponsesServiceTier | None = ...,
+        service_tier: ServiceTier | None = ...,
         system_prompt: str | Sequence[TextPart] | None = ...,
         tools: None = ...,
         provider_executed_tools: Sequence[Mapping[str, object]] = ...,
@@ -307,7 +307,7 @@ class OpenAI:
         pricing: OpenAIPricingTable | None = None,
         supports_prompt_cache_options: bool | None = None,
         reasoning_summary: ReasoningSummary | None = None,
-        service_tier: OpenAIResponsesServiceTier | None = None,
+        service_tier: ServiceTier | None = None,
         system_prompt: str | Sequence[TextPart] | None = None,
         tools: ToolManager | ToolSequence | None = None,
         provider_executed_tools: Sequence[Mapping[str, object]] = (),
@@ -708,7 +708,6 @@ __all__ = [
     "OpenAIModelId",
     "OpenAIPricingTable",
     "OpenAIResponsesAdapter",
-    "OpenAIResponsesServiceTier",
     "OpenAIServiceTier",
     "ReasoningSummary",
 ]

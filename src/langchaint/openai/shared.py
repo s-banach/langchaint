@@ -36,21 +36,7 @@ It describes both as retryable after an optional integer-seconds `Retry-After` h
 REQUEST_FAILURE_FALLTHROUGH_COUNTS: Counter[str] = Counter()
 """Counts mid-stream errors whose code is missing or absent from `_DISPOSITION_BY_ERROR_CODE`."""
 
-type OpenAIServiceTier = Literal["auto", "default", "flex", "scale", "priority", "fast"]
-"""What a Chat Completions request may ask for (openai 3.1.0)."""
-
-type OpenAIResponsesServiceTier = OpenAIServiceTier | Literal["ultrafast"]
-"""What a Responses request may ask for and what a Response may report (openai 3.1.0).
-
-The reported value selects pricing because it may differ from the requested value.
-"""
-
-type _OpenAINormalizedServiceTier = Literal[
-    "default", "flex", "scale", "priority", "fast", "ultrafast"
-]
-"""Normalized OpenAI response service tiers."""
-
-_DEFAULT_TIER: _OpenAINormalizedServiceTier = "default"
+_DEFAULT_TIER = "default"
 
 type _FailureDisposition = Literal["transient", "terminal"]
 
@@ -118,9 +104,7 @@ def _wire_extra_body(extra_body: Mapping[str, object] | None) -> dict[str, objec
     )
 
 
-def _priced_tier(
-    service_tier: OpenAIResponsesServiceTier | None,
-) -> _OpenAINormalizedServiceTier:
+def _priced_tier(service_tier: str | None) -> str:
     """Normalize one response's `service_tier`."""
     if service_tier is None or service_tier == "auto":
         return _DEFAULT_TIER
@@ -164,12 +148,10 @@ class OpenAIPricingTable:
             scale=scaled_rates(self.scale),
         )
 
-    def rates_for(
-        self, *, service_tier: _OpenAINormalizedServiceTier, input_tokens_total: int
-    ) -> TokenRates:
-        """Select the token rates for the normalized reported `service_tier` and the request's `input_tokens_total`."""
+    def rates_for(self, *, service_tier: str | None, input_tokens_total: int) -> TokenRates:
+        """Select the token rates for a reported `service_tier` and the request's `input_tokens_total`."""
         match service_tier:
-            case "default":
+            case None | "default" | "auto":
                 rates = self.default
             case "flex":
                 rates = self.flex

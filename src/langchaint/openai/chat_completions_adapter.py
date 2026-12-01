@@ -703,7 +703,7 @@ class OpenAIChatCompletionsAdapter(_OpenAIGenerationAdapterBase):
         )
 
 
-def _snapshot_tool_call_id(state: ChatCompletionStreamState, index: int) -> str:
+def _snapshot_tool_call_id(state: ChatCompletionStreamState, index: int) -> str | None:
     """Read the id of the assembled tool call at index, which the state's events do not carry.
 
     A tool_calls.function.arguments.done event for index means the state assembled a call there.
@@ -782,7 +782,8 @@ class _OpenAIChatCompletionsStream(AdapterStream):
 
         Raises:
             openai.APIStatusError: The SDK raised a generic `APIError` while reading the stream.
-            StreamProtocolError: The SDK rejects a stream index or the stream ends without `finish_reason`.
+            StreamProtocolError: The SDK rejects a stream index, the stream finishes a tool call
+                without an id, or the stream ends without `finish_reason`.
         """
         finish_reason_seen = False
         pending_args: dict[int, str] = {}
@@ -815,8 +816,13 @@ class _OpenAIChatCompletionsStream(AdapterStream):
                             id=call_id, name=event.name, partial_args_json=partial_args_json
                         )
                 elif event.type == "tool_calls.function.arguments.done":
+                    call_id = _snapshot_tool_call_id(self._state, event.index)
+                    if call_id is None:
+                        raise StreamProtocolError(
+                            "openai finished a streamed tool call without an id"
+                        )
                     yield ToolCall(
-                        id=_snapshot_tool_call_id(self._state, event.index),
+                        id=call_id,
                         name=event.name,
                         args_json=event.arguments,
                     )

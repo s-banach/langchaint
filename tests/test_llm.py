@@ -2454,7 +2454,7 @@ def test_an_observer_that_raises_never_changes_what_a_call_returns_or_raises(
         )
         assert (await llm.generate_one("hi")).output == "hi"
         results = await llm.generate_many(["a", "b"])
-        assert [result.output for result in results if result.kind == "plain"] == [
+        assert [result.output for result in results] == [
             "a",
             "b",
         ]

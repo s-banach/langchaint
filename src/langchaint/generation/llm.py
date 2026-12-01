@@ -4,7 +4,7 @@ import asyncio
 from collections.abc import Callable, Coroutine, Mapping, Sequence
 from functools import cached_property, partial
 from pathlib import Path
-from typing import Final, Protocol, Self, overload
+from typing import Final, Protocol, Self, overload, override
 
 from pydantic import BaseModel
 
@@ -76,6 +76,7 @@ from langchaint.tools import ToolManager, ToolSchema, ToolSequence
 class Unchanged:
     """Sentinel type for an omitted `bind` keyword."""
 
+    @override
     def __repr__(self) -> str:
         """Render the default as `UNCHANGED` in signatures and `help()` output."""
         return "UNCHANGED"

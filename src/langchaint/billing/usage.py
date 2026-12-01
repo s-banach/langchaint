@@ -23,7 +23,11 @@ def _serialize_nonfinite_float(value: float) -> float | str:
 
 
 def _deserialize_nonfinite_float(value: object, info: ValidationInfo) -> object:
-    if info.mode == "json" and value in ("NaN", "Infinity", "-Infinity"):
+    if (
+        info.mode == "json"
+        and isinstance(value, str)
+        and value in ("NaN", "Infinity", "-Infinity")
+    ):
         return float(value)
     return value
 

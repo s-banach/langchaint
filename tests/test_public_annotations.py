@@ -62,6 +62,9 @@ def test_public_annotations_resolve() -> None:
             try:
                 _ = get_type_hints(annotated, include_extras=True)
             except (NameError, TypeError) as error:
-                raise AssertionError(
-                    f"{annotated.__module__}.{annotated.__qualname__}: {error}"
-                ) from error
+                label = (
+                    f"{annotated.__module__}.{annotated.__qualname__}"
+                    if isinstance(annotated, (type, FunctionType))
+                    else repr(annotated)
+                )
+                raise AssertionError(f"{label}: {error}") from error

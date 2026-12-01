@@ -957,6 +957,26 @@ def test_a_sparse_tool_call_fragment_index_is_a_stream_protocol_error() -> None:
         _ = _collected_items(replay)
 
 
+def test_a_streamed_tool_call_without_an_id_is_a_stream_protocol_error() -> None:
+    replay = [
+        _chunk(delta={"role": "assistant"}),
+        _chunk(
+            delta={
+                "tool_calls": [
+                    {
+                        "index": 0,
+                        "type": "function",
+                        "function": {"name": "lookup", "arguments": "{}"},
+                    }
+                ]
+            }
+        ),
+        _chunk(finish_reason="tool_calls"),
+    ]
+    with pytest.raises(StreamProtocolError, match="without an id"):
+        _ = _collected_items(replay)
+
+
 def test_provider_billing_is_none_until_the_usage_chunk_arrives() -> None:
     stream = _stream(_text_stream_chunks())
 

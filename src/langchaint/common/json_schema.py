@@ -1,6 +1,6 @@
 """Transform JSON schemas for structured output."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from copy import deepcopy
 
 
@@ -29,10 +29,10 @@ def _copy_keyword(key: str, value: object) -> object:
             | "dependentSchemas"
             | "dependencies"
         ) if isinstance(value, Mapping):
-            named_schemas: Mapping[str, object] = value
+            named_schemas: Mapping[object, object] = value
             return {name: _copy_schema(child) for name, child in named_schemas.items()}
         case "allOf" | "anyOf" | "oneOf" | "prefixItems" if isinstance(value, list):
-            schemas: list[object] = value
+            schemas: Sequence[object] = value
             return [_copy_schema(child) for child in schemas]
         case (
             "additionalProperties"

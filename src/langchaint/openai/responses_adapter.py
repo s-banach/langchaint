@@ -472,6 +472,7 @@ _STOP_REASON_BY_INCOMPLETE_REASON: dict[str, StopReason] = {
     "content_filter": "refusal",
     "max_messages": "other",
     "steered": "other",
+    "reasoning_deadline_exceeded": "other",
 }
 
 

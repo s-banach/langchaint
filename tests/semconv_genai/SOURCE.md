@@ -2,8 +2,8 @@
 
 Source repository: <https://github.com/open-telemetry/semantic-conventions-genai>.
 Tracked reference: `main`.
-Resolved commit SHA: `81b5d438519f868a186bff088d9de24aefdb2f6b`.
-Resolved Weaver version: `v0.28.0`.
+Resolved commit SHA: `f6929856c11c99f2c39fd66456cecc3251ac5f44`.
+Resolved Weaver version: `v0.29.0`.
 License: Apache-2.0.
 
 The resolved commit SHA is the upstream commit resolved by the last refresh that changed the committed data.

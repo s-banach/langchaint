@@ -155,9 +155,8 @@ The second argument is the part langchaint would record.
 The return value is the part to record, or `None` to omit the part.
 A returned part must have the same `kind` as the part passed in.
 `gen_ai.tool.call.arguments` holds one `ToolCall`, so `None` omits that attribute.
-A user or assistant message whose every part is omitted records an empty `parts` array.
-When the filter omits every content part, a tool message records one `tool_call_response` part.
-Its `response` array is empty.
+Omitting every part leaves an empty `parts` array in user messages, assistant messages and execute-tool results.
+In chat tool messages it leaves one `tool_call_response` part with an empty `response` array.
 A bare `str` prompt or content is passed as one `TextPart`.
 Message-level fields such as `role`, `tool_call_id`, `is_error`, and `finish_reason` never reach the filter.
 """
@@ -373,30 +372,20 @@ def _input_message(message: Message, content_filter: ContentFilter) -> dict[str,
             otel_parts = _recorded_content(message.content_parts, content_filter, attribute_name)
             return {"role": "user", "parts": otel_parts}
         case "tool":
-            otel_parts = [_tool_call_response_part(message, content_filter, attribute_name)]
-            return {"role": "tool", "parts": otel_parts}
+            tool_call_response = {
+                "type": "tool_call_response",
+                "id": message.tool_call_id,
+                "is_error": message.is_error,
+                "response": _recorded_content(
+                    message.content_parts, content_filter, attribute_name
+                ),
+            }
+            return {"role": "tool", "parts": [tool_call_response]}
         case "assistant":
             otel_parts = _recorded_assistant_parts(
                 message.content_parts, content_filter, attribute_name
             )
             return {"role": "assistant", "parts": otel_parts}
-
-
-def _tool_call_response_part(
-    message: ToolMessage, content_filter: ContentFilter, attribute_name: str
-) -> dict[str, object]:
-    """Render one ToolMessage as the convention's tool_call_response part, with its content filtered.
-
-    Tool results use the same `tool_call_response` structure in chat and tool spans.
-    The attributes are `gen_ai.input.messages` on chat spans and `gen_ai.tool.call.result` on tool spans.
-    `tool_call_id` and `is_error` never reach the filter.
-    """
-    return {
-        "type": "tool_call_response",
-        "id": message.tool_call_id,
-        "is_error": message.is_error,
-        "response": _recorded_content(message.content_parts, content_filter, attribute_name),
-    }
 
 
 def _tool_definitions(tool_schemas: tuple[ToolSchema, ...]) -> list[dict[str, object]]:
@@ -408,7 +397,7 @@ def _tool_definitions(tool_schemas: tuple[ToolSchema, ...]) -> list[dict[str, ob
         {
             "type": "function",
             "name": schema.name,
-            "description": schema.description,
+            **({} if schema.description is None else {"description": schema.description}),
             "parameters": schema.args_schema,
         }
         for schema in tool_schemas
@@ -509,6 +498,14 @@ def _tool_call_arguments_attribute(
     if filtered is None:
         return {}
     return {"gen_ai.tool.call.arguments": json.dumps(_tool_call_arguments(filtered.args_json))}
+
+
+def _tool_call_result_attribute(
+    message: ToolMessage, content_filter: ContentFilter
+) -> dict[str, SpanAttributeValue]:
+    attribute_name = "gen_ai.tool.call.result"
+    parts = _recorded_content(message.content_parts, content_filter, attribute_name)
+    return {attribute_name: json.dumps({"parts": parts})}
 
 
 class _SpanOperation[OutcomeT]:
@@ -636,7 +633,7 @@ class _DispatchSpan(_SpanOperation[DispatchOutcome | Exception]):
         """Add the dispatch outcome's attribute groups, or record the tool function's exception.
 
         The outcome selects the span status and error.type, as `OtelObserver.dispatch_started` lists.
-        With capture on, `gen_ai.tool.call.result` records the outcome's `ToolMessage`.
+        With capture on, `gen_ai.tool.call.result` records the filtered content parts.
         A raising tool function adds an exception event.
         Its error.type is the exception class name, for low-cardinality grouping.
         """
@@ -646,13 +643,9 @@ class _DispatchSpan(_SpanOperation[DispatchOutcome | Exception]):
             self._conclude_with_error(type(outcome).__name__, str(outcome))
             return
         self.add_content_attribute_group(
-            lambda content_filter: {
-                "gen_ai.tool.call.result": json.dumps(
-                    _tool_call_response_part(
-                        outcome.tool_message, content_filter, "gen_ai.tool.call.result"
-                    )
-                )
-            }
+            lambda content_filter: _tool_call_result_attribute(
+                outcome.tool_message, content_filter
+            )
         )
         match outcome.kind:
             case "handled" if not outcome.tool_message.is_error:
@@ -813,6 +806,7 @@ class OtelObserver:
         With capture on, gen_ai.tool.call.arguments is built when the span starts, and the span records it when it ends.
         A `ContentFilter` sees the `ToolCall` under gen_ai.tool.call.arguments.
         It sees each `ToolMessage` content part under gen_ai.tool.call.result.
+        The result object holds the filtered parts in its `parts` array.
         gen_ai.tool.call.arguments uses best-effort JSON deserialization.
         Unparseable text is preserved as a quoted JSON string.
         The outcome selects the span status and error.type:

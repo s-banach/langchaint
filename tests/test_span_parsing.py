@@ -12,6 +12,7 @@ from langchaint import (
     AssistantMessage,
     JsonValue,
     TextPart,
+    ToolCall,
     ToolMessage,
     UserMessage,
     llm_from_adapter,
@@ -21,9 +22,13 @@ from langchaint.span_parsing import (
     OtelExecuteToolSpan,
     OtelFunctionTool,
     OtelGenericObject,
+    OtelOtherObject,
     OtelReasoningPart,
+    OtelServerToolCallPart,
+    OtelServerToolCallResponsePart,
     OtelTextPart,
     OtelToLangchaintConversionError,
+    OtelToolCallResponsePart,
     generation_input_from_otel,
     llm_from_otel,
     output_messages_from_otel,
@@ -223,6 +228,81 @@ def test_preserves_known_and_generic_additional_properties() -> None:
     assert generic_part.additional_properties == {"provider_value": True}
 
 
+def test_parses_other_objects_and_rejects_conversion() -> None:
+    parsed = parse_otel_chat(
+        _chat_span({
+            "gen_ai.system_instructions": [
+                {"type": "_OTHER", "type_original": "prompt_block", "extra": 1}
+            ],
+            "gen_ai.tool.definitions": [
+                {"type": "_OTHER", "type_original": "web_search_20250305", "name": 42}
+            ],
+            "gen_ai.input.messages": [
+                {
+                    "role": "assistant",
+                    "parts": [
+                        {"type": "_OTHER", "type_original": "search_result", "hits": 3},
+                        {
+                            "type": "server_tool_call",
+                            "server_tool_call": {
+                                "type": "_OTHER",
+                                "type_original": "server_tool_use",
+                            },
+                        },
+                        {
+                            "type": "server_tool_call_response",
+                            "server_tool_call_response": {
+                                "type": "_OTHER",
+                                "type_original": "web_search_tool_result",
+                            },
+                        },
+                    ],
+                }
+            ],
+        })
+    )
+    assert parsed.system_instructions is not None
+    (system_part,) = parsed.system_instructions
+    assert isinstance(system_part, OtelOtherObject)
+    assert system_part.type == "_OTHER"
+    assert system_part.type_original == "prompt_block"
+    assert system_part.additional_properties == {"extra": 1}
+
+    assert parsed.tool_definitions is not None
+    (tool_def,) = parsed.tool_definitions
+    assert isinstance(tool_def, OtelOtherObject)
+    assert tool_def.type_original == "web_search_20250305"
+    assert tool_def.additional_properties == {"name": 42}
+
+    assert parsed.input_messages is not None
+    assert parsed.input_messages[0].parts is not None
+    other_part, server_call, server_response = parsed.input_messages[0].parts
+    assert isinstance(other_part, OtelOtherObject)
+    assert other_part.type_original == "search_result"
+    assert other_part.additional_properties == {"hits": 3}
+    assert server_call == OtelServerToolCallPart(
+        type="server_tool_call",
+        server_tool_call=OtelOtherObject(type="_OTHER", type_original="server_tool_use"),
+    )
+    assert server_response == OtelServerToolCallResponsePart(
+        type="server_tool_call_response",
+        server_tool_call_response=OtelOtherObject(
+            type="_OTHER", type_original="web_search_tool_result"
+        ),
+    )
+    with pytest.raises(OtelToLangchaintConversionError, match="system instruction type"):
+        _ = system_prompt_from_otel(parsed)
+    with pytest.raises(OtelToLangchaintConversionError, match="tool definition type"):
+        _ = tool_schemas_from_otel(parsed)
+    with pytest.raises(OtelToLangchaintConversionError, match="assistant part type"):
+        _ = generation_input_from_otel(parsed)
+
+
+def test_rejects_present_null_typed_property() -> None:
+    with pytest.raises(ValidationError, match="a present OTel property cannot be null: content"):
+        _ = OtelTextPart(type="text", content=None)
+
+
 def test_preserves_a_raw_additional_properties_property() -> None:
     parsed = parse_otel_chat(
         _chat_span({
@@ -253,6 +333,7 @@ def test_parses_content_references_and_preserves_unused_attributes() -> None:
             "gen_ai.provider.name": "openai",
             "gen_ai.input.messages_ref": "s3://example/input.json",
             "gen_ai.output.messages_ref": "s3://example/output.json",
+            "gen_ai.prompt.variables_ref": "s3://example/variables.json",
             "gen_ai.system_instructions_ref": "s3://example/system.json",
             "gen_ai.tool.definitions_ref": "s3://example/tools.json",
             "gen_ai.prompt.variable.user_name": "Alice",
@@ -261,6 +342,7 @@ def test_parses_content_references_and_preserves_unused_attributes() -> None:
     assert parsed.provider_name == "openai"
     assert parsed.input_messages_ref == "s3://example/input.json"
     assert parsed.output_messages_ref == "s3://example/output.json"
+    assert parsed.prompt_variables_ref == "s3://example/variables.json"
     assert parsed.system_instructions_ref == "s3://example/system.json"
     assert parsed.tool_definitions_ref == "s3://example/tools.json"
     assert parsed.prompt_variables == {}
@@ -354,7 +436,8 @@ def test_converts_a_string_tool_response_to_string_content() -> None:
     )
 
 
-def test_non_boolean_is_error_fails_tool_message_conversion() -> None:
+@pytest.mark.parametrize("is_error", ["yes", None])
+def test_non_boolean_is_error_fails_tool_message_conversion(is_error: JsonValue) -> None:
     parsed = parse_otel_chat(
         _chat_span({
             "gen_ai.input.messages": [
@@ -364,7 +447,7 @@ def test_non_boolean_is_error_fails_tool_message_conversion() -> None:
                         {
                             "type": "tool_call_response",
                             "id": "call-1",
-                            "is_error": "yes",
+                            "is_error": is_error,
                             "response": "failed",
                         }
                     ],
@@ -514,6 +597,22 @@ def test_converts_every_output_message_without_span_identity_or_finish_reason() 
     )
 
 
+def test_converts_explicit_null_tool_arguments() -> None:
+    span = _generation_chat_span({
+        "gen_ai.output.messages": [
+            {
+                "role": "assistant",
+                "parts": [
+                    {"type": "tool_call", "id": "call1", "name": "lookup", "arguments": None}
+                ],
+            }
+        ]
+    })
+    assert output_messages_from_otel(span) == (
+        AssistantMessage(content=(ToolCall(id="call1", name="lookup", args_json="null"),)),
+    )
+
+
 def test_function_definition_without_description_converts() -> None:
     parsed = parse_otel_chat(
         _chat_span({
@@ -625,6 +724,7 @@ def test_reconstruction_rejects_a_different_llm_identity(
         [{"type": "text"}],
         [{"type": "tool_call", "name": "lookup", "arguments": {}}],
         [{"type": "tool_call", "id": "call1", "arguments": {}}],
+        [{"type": "tool_call", "id": "call1", "name": "lookup"}],
         [{"type": "tool_call", "id": "call1", "name": "lookup", "arguments": '{"query": '}],
         [{"type": "provider_part", "value": 1}],
     ],
@@ -829,6 +929,29 @@ def test_manifest_attribute_names_match_otel_execute_tool_span_aliases() -> None
         if field_name != "unused_attributes"
     }
     assert aliases == names
+
+
+def test_execute_tool_references_preserve_inline_result() -> None:
+    parsed = parse_otel_execute_tool({
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.call.arguments_ref": "s3://example/args.json",
+        "gen_ai.tool.call.result_ref": "s3://example/result.json",
+        "gen_ai.tool.call.result": {"value": None, "parts": [{"type": "text", "content": "ok"}]},
+    })
+    assert parsed.tool_call_arguments_ref == "s3://example/args.json"
+    assert parsed.tool_call_result_ref == "s3://example/result.json"
+    assert parsed.tool_call_result == {"value": None, "parts": [{"type": "text", "content": "ok"}]}
+    assert parsed.unused_attributes == {}
+
+
+def test_execute_tool_parses_tool_call_response_part() -> None:
+    parsed = parse_otel_execute_tool({
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.call.result": {"type": "tool_call_response", "response": "done"},
+    })
+    assert parsed.tool_call_result == OtelToolCallResponsePart(
+        type="tool_call_response", response="done"
+    )
 
 
 @pytest.mark.parametrize(

@@ -87,6 +87,7 @@ def _objects(schema: _Schema, defs: dict[str, _Schema]) -> Iterator[dict[str, Js
     yield {**fields, "vendor_field": [1, None]}
     if fields.get("type") == "tool_call_response":
         yield {**fields, "is_error": "yes"}
+        yield {**fields, "is_error": None}
     for name, prop in schema.properties.items():
         yield {key: value for key, value in fields.items() if key != name}
         for value in _examples(prop, defs):
@@ -103,7 +104,10 @@ def _assert_fields(value: JsonValue, stored: JsonValue) -> None:
     ):
         extra = stored["additional_properties"]
         assert isinstance(extra, dict)
-        assert set(extra) <= {"vendor_field", "is_error"}
+        allowed_extra = {"vendor_field", "is_error"}
+        if stored.get("type") == "function":
+            allowed_extra = allowed_extra | {"type_original"}
+        assert set(extra) <= allowed_extra
         fields = {
             **{key: val for key, val in stored.items() if key != "additional_properties"},
             **extra,

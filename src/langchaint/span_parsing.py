@@ -110,6 +110,7 @@ class OtelStructuredModel(CheckedCopyModel):
 
     Raw properties named `additional_properties` remain inside `additional_properties`.
     Property names must be strings.
+    Present declared properties cannot be `None` unless the OTel schema accepts any JSON value for them.
     """
 
     additional_properties: dict[str, JsonValue] = Field(default_factory=dict)
@@ -121,11 +122,18 @@ class OtelStructuredModel(CheckedCopyModel):
             raise PydanticCustomError(
                 "otel_structured_object", "an OTel structured value must be an object"
             )
-        declared_values: dict[str, object] = {
-            name: input_value[name]
-            for name in cls.model_fields
-            if name != "additional_properties" and name in input_value
-        }
+        declared_values: dict[str, object] = {}
+        for name, field in cls.model_fields.items():
+            if name == "additional_properties" or name not in input_value:
+                continue
+            value = input_value[name]
+            if value is None and field.annotation is not JsonValue:
+                raise PydanticCustomError(
+                    "otel_null_property",
+                    "a present OTel property cannot be null: {property_name}",
+                    {"property_name": name},
+                )
+            declared_values[name] = value
         declared_values["additional_properties"] = {
             key: value for key, value in input_value.items() if key not in declared_values
         }
@@ -189,7 +197,7 @@ class OtelCompactionPart(OtelStructuredModel):
 
 
 class OtelToolCallPart(OtelStructuredModel):
-    """An OTel tool call part."""
+    """An OTel tool call part. Replay requires recorded arguments, including explicit JSON null."""
 
     type: Literal["tool_call"]
     name: str | None = None
@@ -210,6 +218,17 @@ class OtelToolCallResponsePart(OtelStructuredModel):
     is_error: JsonValue = False
 
 
+class OtelOtherObject(OtelStructuredModel):
+    """An OTel object for a type semantic conventions do not document.
+
+    Covers message parts, system instruction parts, tool definitions, and objects nested in server tool call parts.
+    `type_original` carries the provider's wire discriminator or type name.
+    """
+
+    type: Literal["_OTHER"]
+    type_original: str
+
+
 class OtelGenericObject(OtelStructuredModel):
     """An OTel object for provider-defined data and structured-value fallback.
 
@@ -219,23 +238,6 @@ class OtelGenericObject(OtelStructuredModel):
     type: str
 
 
-class OtelServerToolCallPart(OtelStructuredModel):
-    """An OTel server tool call part."""
-
-    type: Literal["server_tool_call"]
-    name: str | None = None
-    server_tool_call: OtelGenericObject | None = None
-    id: str | None = None
-
-
-class OtelServerToolCallResponsePart(OtelStructuredModel):
-    """An OTel server tool response part."""
-
-    type: Literal["server_tool_call_response"]
-    server_tool_call_response: OtelGenericObject | None = None
-    id: str | None = None
-
-
 def _exclude_types(*reserved: str) -> AfterValidator:
     def validate[T: OtelGenericObject | OtelGenericTool](value: T) -> T:
         if value.type in reserved:
@@ -243,6 +245,29 @@ def _exclude_types(*reserved: str) -> AfterValidator:
         return value
 
     return AfterValidator(validate)
+
+
+type _OtelServerToolObject = Annotated[
+    OtelOtherObject | Annotated[OtelGenericObject, _exclude_types("_OTHER")],
+    Field(union_mode="left_to_right"),
+]
+
+
+class OtelServerToolCallPart(OtelStructuredModel):
+    """An OTel server tool call part."""
+
+    type: Literal["server_tool_call"]
+    name: str | None = None
+    server_tool_call: _OtelServerToolObject | None = None
+    id: str | None = None
+
+
+class OtelServerToolCallResponsePart(OtelStructuredModel):
+    """An OTel server tool response part."""
+
+    type: Literal["server_tool_call_response"]
+    server_tool_call_response: _OtelServerToolObject | None = None
+    id: str | None = None
 
 
 type OtelMessagePart = Annotated[
@@ -257,6 +282,7 @@ type OtelMessagePart = Annotated[
     | OtelReasoningPart
     | OtelTranscriptionPart
     | OtelCompactionPart
+    | OtelOtherObject
     | Annotated[
         OtelGenericObject,
         _exclude_types(
@@ -271,12 +297,15 @@ type OtelMessagePart = Annotated[
             "reasoning",
             "transcription",
             "compaction",
+            "_OTHER",
         ),
     ],
     Field(union_mode="left_to_right"),
 ]
 type OtelSystemInstructionPart = Annotated[
-    OtelTextPart | Annotated[OtelGenericObject, _exclude_types("text")],
+    OtelTextPart
+    | OtelOtherObject
+    | Annotated[OtelGenericObject, _exclude_types("text", "_OTHER")],
     Field(union_mode="left_to_right"),
 ]
 
@@ -317,7 +346,9 @@ class OtelGenericTool(OtelStructuredModel):
 # The OTel schema requires `type`, but OpenLLMetry omits it on tool definitions.
 # `OtelFunctionTool.type` defaults to `"function"` so those definitions convert.
 type OtelToolDefinition = Annotated[
-    OtelFunctionTool | Annotated[OtelGenericTool, _exclude_types("function")],
+    OtelFunctionTool
+    | OtelOtherObject
+    | Annotated[OtelGenericTool, _exclude_types("function", "_OTHER")],
     Field(union_mode="left_to_right"),
 ]
 
@@ -353,6 +384,7 @@ class OtelChatSpan(_OtelSpan):
     prompt_variables: dict[str, JsonValue] = Field(
         default_factory=dict, alias="gen_ai.prompt.variables"
     )
+    prompt_variables_ref: str | None = Field(default=None, alias="gen_ai.prompt.variables_ref")
     prompt_version: str | None = Field(default=None, alias="gen_ai.prompt.version")
     provider_name: str | None = Field(default=None, alias="gen_ai.provider.name")
     request_choice_count: int | None = Field(default=None, alias="gen_ai.request.choice.count")
@@ -468,7 +500,10 @@ type OtelToolCallResult = Annotated[
 class OtelExecuteToolSpan(_OtelSpan):
     """Execute-tool attributes from the committed OTel convention snapshot.
 
-    `tool_call_arguments` and `tool_call_result` accept any JSON value, not only the object the snapshot declares.
+    Fields ending in `_ref` preserve external content URIs without fetching them.
+    `tool_call_arguments` and `tool_call_result` accept any JSON value.
+    A valid `tool_call_response` with a boolean or absent `is_error` parses as `OtelToolCallResponsePart`.
+    Other results retain their JSON structure, including the `parts` array recorded by `OtelObserver`.
     `OtelObserver` records arguments that are not an object, such as argument text that is not JSON.
     `model_fields_set` distinguishes an absent attribute from recorded JSON text `"null"`, which parses as `None`.
     A raw `None` attribute is invalid.
@@ -479,8 +514,12 @@ class OtelExecuteToolSpan(_OtelSpan):
     agent_name: str | None = Field(default=None, alias="gen_ai.agent.name")
     conversation_id: str | None = Field(default=None, alias="gen_ai.conversation.id")
     tool_call_arguments: JsonValue = Field(default=None, alias="gen_ai.tool.call.arguments")
+    tool_call_arguments_ref: str | None = Field(
+        default=None, alias="gen_ai.tool.call.arguments_ref"
+    )
     tool_call_id: str | None = Field(default=None, alias="gen_ai.tool.call.id")
     tool_call_result: OtelToolCallResult = Field(default=None, alias="gen_ai.tool.call.result")
+    tool_call_result_ref: str | None = Field(default=None, alias="gen_ai.tool.call.result_ref")
     tool_description: str | None = Field(default=None, alias="gen_ai.tool.description")
     tool_name: str | None = Field(default=None, alias="gen_ai.tool.name")
     tool_type: str | None = Field(default=None, alias="gen_ai.tool.type")
@@ -832,6 +871,8 @@ def _assistant_part_from_otel(part: OtelMessagePart) -> TextPart | ToolCall:
             raise _unsupported(part, "tool call without id")
         if part.name is None:
             raise _unsupported(part, "tool call without name")
+        if "arguments" not in part.model_fields_set:
+            raise _unsupported(part, "tool call without arguments")
         # `OtelObserver` records argument text that is not JSON as a JSON string.
         # A string therefore records either that text or a JSON string, and determines no `args_json`.
         if isinstance(part.arguments, str):
@@ -911,6 +952,7 @@ __all__ = [
     "OtelGenericTool",
     "OtelInputMessage",
     "OtelMessagePart",
+    "OtelOtherObject",
     "OtelOutputMessage",
     "OtelReasoningPart",
     "OtelServerToolCallPart",

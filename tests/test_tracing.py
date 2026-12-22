@@ -61,7 +61,6 @@ from langchaint.common.messages import StopReason
 from langchaint.embedding import EmbeddingModel, EmbeddingTask, _EmbeddingBatchResponse
 from langchaint.embedding_requests import EmbeddingRequestRecord
 from langchaint.span_parsing import (
-    OtelToolCallResponsePart,
     generation_input_from_otel,
     llm_from_otel,
     output_messages_from_otel,
@@ -571,6 +570,29 @@ def test_span_parsing_rebuilds_the_binding_and_messages_a_chat_span_records(
     run_with_timeout(scenario())
 
 
+def test_tool_definition_omits_absent_description_and_round_trips() -> None:
+    async def scenario() -> None:
+        tool = PydanticTool(
+            name="echo",
+            description=None,
+            args_model=_EchoToolArgs,
+            function=_echo_tool_function,
+        )
+        initial_llm, exporter = _traced(FakeAdapter(), capture_message_content=True)
+        llm = initial_llm.bind(tools=[tool])
+        _ = await llm.generate_one("hi")
+        (span,) = exporter.get_finished_spans()
+        definitions = _json_attribute(span, "gen_ai.tool.definitions")
+        assert isinstance(definitions, list)
+        assert len(definitions) == 1
+        assert isinstance(definitions[0], dict)
+        assert "description" not in definitions[0]
+        parsed = parse_otel_chat(_exported_attributes(span))
+        assert llm_from_otel(parsed, llm=llm).binding == llm.binding
+
+    run_with_timeout(scenario())
+
+
 def test_transform_not_invoked_on_a_non_recording_span() -> None:
     async def scenario() -> None:
         calls: list[int] = []
@@ -933,7 +955,10 @@ def test_parse_otel_execute_tool_reads_each_key_a_dispatch_span_records(
             tool_call.id,
         )
         assert parsed.tool_call_arguments == json.loads(tool_call.args_json)
-        assert isinstance(parsed.tool_call_result, OtelToolCallResponsePart) == records_result
+        if records_result:
+            assert parsed.tool_call_result == _json_attribute(span, "gen_ai.tool.call.result")
+        else:
+            assert "tool_call_result" not in parsed.model_fields_set
 
     run_with_timeout(scenario())
 
@@ -1512,10 +1537,7 @@ def test_tool_span_captures_arguments_and_result_under_capture(
         assert isinstance(outcome.tool_message.content, str)
         assert _captured(exporter, "gen_ai.tool.call.arguments") == expected_arguments
         assert _captured(exporter, "gen_ai.tool.call.result") == {
-            "type": "tool_call_response",
-            "id": "call1",
-            "is_error": outcome.tool_message.is_error,
-            "response": [{"type": "text", "content": outcome.tool_message.content}],
+            "parts": [{"type": "text", "content": outcome.tool_message.content}],
         }
 
     run_with_timeout(scenario())

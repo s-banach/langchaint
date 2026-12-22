@@ -97,6 +97,7 @@ from tests.fake_adapter import fast_shared_backoff
 from tests.helpers import (
     finished_response,
     run_with_timeout,
+    structured_outcome,
     terminal,
     transient,
     with_sdk_retry_decisions,
@@ -1760,6 +1761,7 @@ def test_extra_body_thinking_replaces_the_adaptive_thinking_of_reasoning_level()
     ("anthropic_stop_reason", "expected"),
     [
         ("tool_use", "tool_call"),
+        ("stop_sequence", "other"),
         ("refusal", "refusal"),
         ("max_tokens", "max_completion_tokens"),
         ("model_context_window_exceeded", "context_window_exceeded"),
@@ -1777,12 +1779,14 @@ def test_a_stop_reason_gives_its_neutral_stop_reason(
     assert finished.cannot_continue is None
 
 
-def test_pause_turn_cannot_continue_and_names_the_stop_reason() -> None:
-    finished = finished_response(
-        _structured_bound_adapter(), _structured_message(None, "pause_turn")
+@pytest.mark.parametrize("stop_reason", ["pause_turn", "schema_enforcement_failed", "unknown"])
+def test_unusable_tool_call_names_the_stop_reason(stop_reason: str) -> None:
+    message = _structured_message(None, tool_use=True).model_copy(
+        update={"stop_reason": stop_reason}
     )
-    assert finished.cannot_continue is not None
-    assert "pause_turn" in finished.cannot_continue
+    outcome = structured_outcome(_structured_bound_adapter(), message, _StructuredReport)
+    assert outcome.kind == "unexpected_response"
+    assert stop_reason in outcome.error_text
 
 
 def test_anthropic_request_failure_counts_unlisted_mid_stream_error_types() -> None:

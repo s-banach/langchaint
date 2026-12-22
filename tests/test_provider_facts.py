@@ -72,17 +72,11 @@ def test_bedrock_modeled_exceptions_remain_client_errors() -> None:
         client.close()
 
 
-def test_anthropic_stop_reasons_are_the_set_the_adapter_maps() -> None:
+def test_anthropic_stop_reasons_have_dispositions() -> None:
     annotation = _field_annotation(AnthropicMessage, "stop_reason")
-    assert set(typing.get_args(typing.get_args(annotation)[0])) == {
-        "end_turn",
-        "max_tokens",
-        "stop_sequence",
-        "tool_use",
-        "pause_turn",
-        "refusal",
-        "model_context_window_exceeded",
-    }
+    reasons = set(typing.get_args(typing.get_args(annotation)[0]))
+    assert reasons
+    assert reasons <= messages_adapter._STOP_REASON_BY_ANTHROPIC_STOP_REASON.keys()
 
 
 def test_openai_incomplete_reasons_have_dispositions() -> None:

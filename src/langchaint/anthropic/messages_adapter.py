@@ -735,25 +735,17 @@ def _wire_tools(
     return tools
 
 
-_STOP_REASON_BY_ANTHROPIC_STOP_REASON: Mapping[str, StopReason] = {
+_STOP_REASON_BY_ANTHROPIC_STOP_REASON: Mapping[str, StopReason | None] = {
     "end_turn": "stop",
+    "stop_sequence": "other",
     "tool_use": "tool_call",
     "max_tokens": "max_completion_tokens",
     "refusal": "refusal",
     "model_context_window_exceeded": "context_window_exceeded",
+    "pause_turn": None,
+    "schema_enforcement_failed": None,
 }
-"""The langchaint `StopReason` of each Anthropic `stop_reason` with a counterpart."""
-
-
-def _normalized_stop_reason(stop_reason: str) -> StopReason:
-    return _STOP_REASON_BY_ANTHROPIC_STOP_REASON.get(stop_reason, "other")
-
-
-def _cannot_continue(stop_reason: str) -> str | None:
-    """Return the error text for `pause_turn` or an unknown stop reason, or `None` for any other."""
-    if stop_reason in _STOP_REASON_BY_ANTHROPIC_STOP_REASON or stop_reason == "stop_sequence":
-        return None
-    return f"anthropic returned stop_reason {stop_reason!r}, which langchaint cannot continue"
+"""A neutral stop reason, or `None` when the response cannot supply output or tool calls."""
 
 
 def _as_message(raw: BaseModel) -> anthropic.types.Message:
@@ -1379,10 +1371,14 @@ class _BoundAnthropic(BoundAdapter):
             TypeError: `raw` is not an anthropic `Message`.
         """
         message = _as_message(raw)
-        stop_reason = message.stop_reason
-        assert stop_reason is not None
+        assert message.stop_reason is not None
+        stop_reason = _STOP_REASON_BY_ANTHROPIC_STOP_REASON.get(message.stop_reason)
         return FinishedResponse(
             assistant_message=_assistant_message_from(message),
-            stop_reason=_normalized_stop_reason(stop_reason),
-            cannot_continue=_cannot_continue(stop_reason),
+            stop_reason=stop_reason or "other",
+            cannot_continue=(
+                f"anthropic returned stop_reason {message.stop_reason!r}, which langchaint cannot continue"
+                if stop_reason is None
+                else None
+            ),
         )

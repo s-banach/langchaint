@@ -1,15 +1,37 @@
 {
   "anthropic.claude-fable-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-fable-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.25e-05,
     "cache_creation_input_token_cost_above_1hr": 2e-05,
+    "cache_creation_input_token_cost_batches": 6.25e-06,
     "cache_read_input_token_cost": 1e-06,
+    "cache_read_input_token_cost_batches": 5e-07,
     "input_cost_per_token": 1e-05,
+    "input_cost_per_token_batches": 5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5e-05,
+    "output_cost_per_token_batches": 2.5e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -43,16 +65,34 @@
     }
   },
   "anthropic.claude-fable-5-1": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.25e-05,
     "cache_creation_input_token_cost_above_1hr": 2e-05,
+    "cache_creation_input_token_cost_batches": 6.25e-06,
     "cache_read_input_token_cost": 2.5e-07,
+    "cache_read_input_token_cost_batches": 1.25e-07,
     "input_cost_per_token": 1e-05,
+    "input_cost_per_token_batches": 5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5e-05,
+    "output_cost_per_token_batches": 2.5e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -82,16 +122,34 @@
     "thinking_always_on": true
   },
   "anthropic.claude-fable-5-2": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.6e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1e-05,
     "cache_creation_input_token_cost_above_1hr": 1.6e-05,
+    "cache_creation_input_token_cost_batches": 5e-06,
     "cache_read_input_token_cost": 2e-07,
+    "cache_read_input_token_cost_batches": 1e-07,
     "input_cost_per_token": 8e-06,
+    "input_cost_per_token_batches": 4e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 4e-05,
+    "output_cost_per_token_batches": 2e-05,
     "prompt_cache_min_tokens": 512.0,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -121,6 +179,20 @@
     "thinking_always_on": true
   },
   "anthropic.claude-haiku-4-5-20251001-v1:0": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-06,
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    },
     "cache_creation_input_token_cost": 1.25e-06,
     "cache_creation_input_token_cost_above_1hr": 2e-06,
     "cache_read_input_token_cost": 1e-07,
@@ -153,8 +225,33 @@
     }
   },
   "anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.25e-07,
+      "cache_creation_input_token_cost_above_1hr": 2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5e-08,
+      "input_cost_per_token_above_100k_tokens": 5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.5e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.25e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.25e-07,
     "cache_creation_input_token_cost_above_1hr": 2e-07,
@@ -207,17 +304,39 @@
     }
   },
   "anthropic.claude-opus-4-7": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-7",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.25e-06,
     "cache_creation_input_token_cost_above_1hr": 1e-05,
+    "cache_creation_input_token_cost_batches": 3.125e-06,
     "cache_read_input_token_cost": 5e-07,
+    "cache_read_input_token_cost_batches": 2.5e-07,
     "input_cost_per_token": 5e-06,
+    "input_cost_per_token_batches": 2.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.5e-05,
+    "output_cost_per_token_batches": 1.25e-05,
     "prompt_cache_min_tokens": 2048,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -250,17 +369,39 @@
     }
   },
   "anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-8",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.25e-06,
     "cache_creation_input_token_cost_above_1hr": 1e-05,
+    "cache_creation_input_token_cost_batches": 3.125e-06,
     "cache_read_input_token_cost": 5e-07,
+    "cache_read_input_token_cost_batches": 2.5e-07,
     "input_cost_per_token": 5e-06,
+    "input_cost_per_token_batches": 2.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.5e-05,
+    "output_cost_per_token_batches": 1.25e-05,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -295,7 +436,24 @@
     }
   },
   "anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.25e-06,
     "cache_creation_input_token_cost_above_1hr": 1e-05,
     "cache_read_input_token_cost": 5e-07,
@@ -341,17 +499,40 @@
     }
   },
   "anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 5e-06,
     "cache_creation_input_token_cost_above_1hr": 8e-06,
+    "cache_creation_input_token_cost_batches": 2.5e-06,
     "cache_read_input_token_cost": 2e-07,
+    "cache_read_input_token_cost_batches": 1e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4e-06,
+    "input_cost_per_token_batches": 2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2e-05,
+    "output_cost_per_token_batches": 1e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -386,18 +567,97 @@
       "region": "us-east-1"
     }
   },
+  "anthropic.claude-opus-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 5e-06,
+    "cache_creation_input_token_cost_above_1hr": 8e-06,
+    "cache_read_input_token_cost": 2e-07,
+    "default_reasoning_effort": "medium",
+    "input_cost_per_token": 4e-06,
+    "input_cost_per_token_batches": 2e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 2e-05,
+    "output_cost_per_token_batches": 1e-05,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 2.5e-06,
     "cache_creation_input_token_cost_above_1hr": 4e-06,
+    "cache_creation_input_token_cost_batches": 1.25e-06,
     "cache_read_input_token_cost": 2e-07,
+    "cache_read_input_token_cost_batches": 1e-07,
     "input_cost_per_token": 2e-06,
+    "input_cost_per_token_batches": 1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -433,17 +693,42 @@
     }
   },
   "anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 2.5e-06,
     "cache_creation_input_token_cost_above_1hr": 4e-06,
+    "cache_creation_input_token_cost_batches": 1.25e-06,
     "cache_read_input_token_cost": 1e-07,
+    "cache_read_input_token_cost_batches": 5e-08,
     "input_cost_per_token": 2e-06,
+    "input_cost_per_token_batches": 1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -480,17 +765,93 @@
       "region": "us-east-1"
     }
   },
-  "apac.anthropic.claude-fable-5": {
+  "anthropic.claude-sonnet-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 2.5e-06,
+    "cache_creation_input_token_cost_above_1hr": 4e-06,
+    "cache_read_input_token_cost": 1e-07,
+    "input_cost_per_token": 2e-06,
+    "input_cost_per_token_batches": 1e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
+  "apac.anthropic.claude-fable-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-05,
     "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+    "cache_creation_input_token_cost_batches": 6.875e-06,
     "cache_read_input_token_cost": 1.1e-06,
+    "cache_read_input_token_cost_batches": 5.5e-07,
     "input_cost_per_token": 1.1e-05,
+    "input_cost_per_token_batches": 5.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5.5e-05,
+    "output_cost_per_token_batches": 2.75e-05,
     "prompt_cache_min_tokens": 512,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -514,6 +875,19 @@
     "thinking_always_on": true
   },
   "apac.anthropic.claude-haiku-4-5-20251001-v1:0": {
+    "anthropic_chat_model_config": {
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-06,
     "cache_read_input_token_cost": 1.1e-07,
     "input_cost_per_token": 1.1e-06,
@@ -545,8 +919,29 @@
     }
   },
   "apac.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
+      "cache_creation_input_token_cost_above_1hr": 2.2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5.5e-08,
+      "input_cost_per_token_above_100k_tokens": 5.5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.75e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
     "cache_creation_input_token_cost_above_1hr": 2.2e-07,
@@ -590,17 +985,39 @@
     "thinking_on_by_default": true
   },
   "apac.anthropic.claude-opus-4-7": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-7",
+        "region": "ap-northeast-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 2048,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -628,17 +1045,40 @@
     }
   },
   "apac.anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-8",
+        "region": "ap-northeast-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 1024,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -669,7 +1109,25 @@
     }
   },
   "apac.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
     "cache_read_input_token_cost": 5.5e-07,
@@ -711,17 +1169,41 @@
     }
   },
   "apac.anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 5.5e-06,
     "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+    "cache_creation_input_token_cost_batches": 2.75e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4.4e-06,
+    "input_cost_per_token_batches": 2.2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.2e-05,
+    "output_cost_per_token_batches": 1.1e-05,
     "prompt_cache_min_tokens": 512,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -753,17 +1235,40 @@
     }
   },
   "apac.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 1024,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -795,17 +1300,37 @@
     }
   },
   "apac.anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 1.1e-07,
+    "cache_read_input_token_cost_batches": 5.5e-08,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 512,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -833,16 +1358,33 @@
     "thinking_always_on": true
   },
   "au.anthropic.claude-fable-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-05,
     "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+    "cache_creation_input_token_cost_batches": 6.875e-06,
     "cache_read_input_token_cost": 1.1e-06,
+    "cache_read_input_token_cost_batches": 5.5e-07,
     "input_cost_per_token": 1.1e-05,
+    "input_cost_per_token_batches": 5.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5.5e-05,
+    "output_cost_per_token_batches": 2.75e-05,
     "prompt_cache_min_tokens": 512,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -866,6 +1408,20 @@
     "thinking_always_on": true
   },
   "au.anthropic.claude-haiku-4-5-20251001-v1:0": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-06,
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-06,
     "cache_creation_input_token_cost_above_1hr": 2.2e-06,
     "cache_read_input_token_cost": 1.1e-07,
@@ -898,8 +1454,34 @@
     }
   },
   "au.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
+      "cache_creation_input_token_cost_above_1hr": 2.2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5.5e-08,
+      "input_cost_per_token_above_100k_tokens": 5.5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.75e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "au.anthropic.claude-opus-5-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
     "cache_creation_input_token_cost_above_1hr": 2.2e-07,
@@ -953,17 +1535,39 @@
     }
   },
   "au.anthropic.claude-opus-4-7": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-7",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 2048,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -996,17 +1600,40 @@
     }
   },
   "au.anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-8",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1042,7 +1669,25 @@
     }
   },
   "au.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
     "cache_read_input_token_cost": 5.5e-07,
@@ -1089,17 +1734,41 @@
     }
   },
   "au.anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 5.5e-06,
     "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+    "cache_creation_input_token_cost_batches": 2.75e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4.4e-06,
+    "input_cost_per_token_batches": 2.2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.2e-05,
+    "output_cost_per_token_batches": 1.1e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1136,17 +1805,40 @@
     }
   },
   "au.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1183,17 +1875,42 @@
     }
   },
   "au.anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "au.anthropic.claude-opus-5-5",
+        "region": "ap-southeast-4"
+      }
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 1.1e-07,
+    "cache_read_input_token_cost_batches": 5.5e-08,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1231,6 +1948,17 @@
     }
   },
   "claude-fable-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true
+    },
     "cache_creation_input_token_cost": 1.25e-05,
     "cache_creation_input_token_cost_above_1hr": 2e-05,
     "cache_creation_input_token_cost_batches": 6.25e-06,
@@ -1276,6 +2004,18 @@
     "thinking_always_on": true
   },
   "claude-fable-5-1": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true
+    },
     "cache_creation_input_token_cost": 1.25e-05,
     "cache_creation_input_token_cost_above_1hr": 2e-05,
     "cache_creation_input_token_cost_batches": 6.25e-06,
@@ -1322,6 +2062,20 @@
     "thinking_always_on": true
   },
   "claude-fable-5-2": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.6e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true,
+      "supports_fast_mode": true,
+      "supports_speed": true
+    },
     "cache_creation_input_token_cost": 1e-05,
     "cache_creation_input_token_cost_above_1hr": 1.6e-05,
     "cache_creation_input_token_cost_batches": 5e-06,
@@ -1371,6 +2125,12 @@
     "thinking_always_on": true
   },
   "claude-haiku-4-5-20251001": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-06,
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "cache_creation_input_token_cost": 1.25e-06,
     "cache_creation_input_token_cost_above_1hr": 2e-06,
     "cache_creation_input_token_cost_batches": 6.25e-07,
@@ -1398,6 +2158,23 @@
     "supports_web_search": true
   },
   "claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.25e-07,
+      "cache_creation_input_token_cost_above_1hr": 2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5e-08,
+      "input_cost_per_token_above_100k_tokens": 5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.5e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true
+    },
     "cache_creation_input_token_cost": 1.25e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.25e-07,
     "cache_creation_input_token_cost_above_100k_tokens_batches": 3.125e-07,
@@ -1455,6 +2232,19 @@
     "thinking_on_by_default": true
   },
   "claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_on_by_default": true
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true,
+      "supports_fast_mode": true,
+      "supports_speed": true,
+      "supports_thinking_cache_preservation": true
+    },
     "cache_creation_input_token_cost": 6.25e-06,
     "cache_creation_input_token_cost_above_1hr": 1e-05,
     "cache_creation_input_token_cost_batches": 3.125e-06,
@@ -1505,6 +2295,20 @@
     "thinking_on_by_default": true
   },
   "claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true,
+      "supports_fast_mode": true,
+      "supports_speed": true
+    },
     "cache_creation_input_token_cost": 5e-06,
     "cache_creation_input_token_cost_above_1hr": 8e-06,
     "cache_creation_input_token_cost_batches": 2.5e-06,
@@ -1554,7 +2358,77 @@
     "supports_xhigh_reasoning_effort": true,
     "thinking_always_on": true
   },
+  "claude-opus-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true
+    },
+    "cache_creation_input_token_cost": 5e-06,
+    "cache_creation_input_token_cost_above_1hr": 8e-06,
+    "cache_creation_input_token_cost_batches": 2.5e-06,
+    "cache_read_input_token_cost": 2e-07,
+    "cache_read_input_token_cost_batches": 1e-07,
+    "default_reasoning_effort": "medium",
+    "input_cost_per_token": 4e-06,
+    "input_cost_per_token_batches": 2e-06,
+    "litellm_provider": "anthropic",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 2e-05,
+    "output_cost_per_token_batches": 1e-05,
+    "prompt_cache_min_tokens": 512.0,
+    "provider_specific_entry": {
+      "us": 1.1
+    },
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "supports_adaptive_thinking": true,
+    "supports_anthropic_compaction": true,
+    "supports_assistant_prefill": false,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_low_reasoning_effort": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": true,
+    "supports_output_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_vision": true,
+    "supports_web_search": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true,
+      "supports_thinking_cache_preservation": true
+    },
     "cache_creation_input_token_cost": 2.5e-06,
     "cache_creation_input_token_cost_above_1hr": 4e-06,
     "cache_creation_input_token_cost_batches": 1.25e-06,
@@ -1601,6 +2475,19 @@
     "thinking_on_by_default": true
   },
   "claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true
+    },
     "cache_creation_input_token_cost": 2.5e-06,
     "cache_creation_input_token_cost_above_1hr": 4e-06,
     "cache_creation_input_token_cost_batches": 1.25e-06,
@@ -1647,47 +2534,134 @@
     "supports_xhigh_reasoning_effort": true,
     "thinking_always_on": true
   },
+  "claude-sonnet-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": false,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "anthropic_provider_config": {
+      "supports_compaction": true
+    },
+    "cache_creation_input_token_cost": 2.5e-06,
+    "cache_creation_input_token_cost_above_1hr": 4e-06,
+    "cache_creation_input_token_cost_batches": 1.25e-06,
+    "cache_read_input_token_cost": 1e-07,
+    "cache_read_input_token_cost_batches": 5e-08,
+    "default_reasoning_effort": "medium",
+    "input_cost_per_token": 2e-06,
+    "input_cost_per_token_batches": 1e-06,
+    "litellm_provider": "anthropic",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
+    "prompt_cache_min_tokens": 512.0,
+    "provider_specific_entry": {
+      "us": 1.1
+    },
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "supports_adaptive_thinking": true,
+    "supports_anthropic_compaction": true,
+    "supports_assistant_prefill": false,
+    "supports_between_tools_thinking": false,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_low_reasoning_effort": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": true,
+    "supports_output_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_vision": true,
+    "supports_web_search": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "cohere.embed-english-v3": {
+    "cache_read_input_token_cost_batches": 0.0,
     "input_cost_per_token": 1e-07,
+    "input_cost_per_token_batches": 5e-08,
     "litellm_provider": "bedrock",
     "max_input_tokens": 512,
     "mode": "embedding",
     "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
     "output_vector_size": 1024,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_embedding_image_input": true
   },
   "cohere.embed-multilingual-v3": {
+    "cache_read_input_token_cost_batches": 0.0,
     "input_cost_per_token": 1e-07,
+    "input_cost_per_token_batches": 5e-08,
     "litellm_provider": "bedrock",
     "max_input_tokens": 512,
     "mode": "embedding",
     "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
     "output_vector_size": 1024,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_embedding_image_input": true
   },
   "cohere.embed-v4:0": {
+    "cache_read_input_token_cost_batches": 0.0,
     "input_cost_per_token": 1.2e-07,
+    "input_cost_per_token_batches": 6e-08,
     "litellm_provider": "bedrock",
     "max_input_tokens": 128000,
     "mode": "embedding",
     "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
     "output_vector_size": 1536,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_embedding_image_input": true
   },
   "eu.anthropic.claude-fable-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-05,
     "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+    "cache_creation_input_token_cost_batches": 6.875e-06,
     "cache_read_input_token_cost": 1.1e-06,
+    "cache_read_input_token_cost_batches": 5.5e-07,
     "input_cost_per_token": 1.1e-05,
+    "input_cost_per_token_batches": 5.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5.5e-05,
+    "output_cost_per_token_batches": 2.75e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1716,16 +2690,35 @@
     "thinking_always_on": true
   },
   "eu.anthropic.claude-fable-5-1": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-05,
     "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+    "cache_creation_input_token_cost_batches": 6.875e-06,
     "cache_read_input_token_cost": 2.75e-07,
+    "cache_read_input_token_cost_batches": 1.375e-07,
     "input_cost_per_token": 1.1e-05,
+    "input_cost_per_token_batches": 5.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5.5e-05,
+    "output_cost_per_token_batches": 2.75e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1755,16 +2748,35 @@
     "thinking_always_on": true
   },
   "eu.anthropic.claude-fable-5-2": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.76e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.1e-05,
     "cache_creation_input_token_cost_above_1hr": 1.76e-05,
+    "cache_creation_input_token_cost_batches": 5.5e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "input_cost_per_token": 8.8e-06,
+    "input_cost_per_token_batches": 4.4e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 4.4e-05,
+    "output_cost_per_token_batches": 2.2e-05,
     "prompt_cache_min_tokens": 512.0,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1795,6 +2807,20 @@
     "thinking_always_on": true
   },
   "eu.anthropic.claude-haiku-4-5-20251001-v1:0": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-06,
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-06,
     "cache_creation_input_token_cost_above_1hr": 2.2e-06,
     "cache_read_input_token_cost": 1.1e-07,
@@ -1827,8 +2853,29 @@
     }
   },
   "eu.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
+      "cache_creation_input_token_cost_above_1hr": 2.2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5.5e-08,
+      "input_cost_per_token_above_100k_tokens": 5.5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.75e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
     "cache_creation_input_token_cost_above_1hr": 2.2e-07,
@@ -1877,17 +2924,39 @@
     "thinking_on_by_default": true
   },
   "eu.anthropic.claude-opus-4-7": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-7",
+        "region": "eu-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 2048,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1920,17 +2989,40 @@
     }
   },
   "eu.anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-8",
+        "region": "eu-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -1966,7 +3058,25 @@
     }
   },
   "eu.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5",
+        "region": "eu-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
     "cache_read_input_token_cost": 5.5e-07,
@@ -2013,17 +3123,36 @@
     }
   },
   "eu.anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 5.5e-06,
     "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+    "cache_creation_input_token_cost_batches": 2.75e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4.4e-06,
+    "input_cost_per_token_batches": 2.2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.2e-05,
+    "output_cost_per_token_batches": 1.1e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2055,17 +3184,40 @@
     "thinking_always_on": true
   },
   "eu.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5",
+        "region": "eu-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2102,17 +3254,37 @@
     }
   },
   "eu.anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 1.1e-07,
+    "cache_read_input_token_cost_batches": 5.5e-08,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2145,26 +3317,51 @@
     "thinking_always_on": true
   },
   "eu.cohere.embed-v4:0": {
+    "cache_read_input_token_cost_batches": 0.0,
     "input_cost_per_token": 1.2e-07,
+    "input_cost_per_token_batches": 6e-08,
     "litellm_provider": "bedrock",
     "max_input_tokens": 128000,
     "mode": "embedding",
     "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
     "output_vector_size": 1536,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_embedding_image_input": true
   },
   "global.anthropic.claude-fable-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-fable-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.25e-05,
     "cache_creation_input_token_cost_above_1hr": 2e-05,
+    "cache_creation_input_token_cost_batches": 6.25e-06,
     "cache_read_input_token_cost": 1e-06,
+    "cache_read_input_token_cost_batches": 5e-07,
     "input_cost_per_token": 1e-05,
+    "input_cost_per_token_batches": 5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5e-05,
+    "output_cost_per_token_batches": 2.5e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2198,16 +3395,35 @@
     }
   },
   "global.anthropic.claude-fable-5-1": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.25e-05,
     "cache_creation_input_token_cost_above_1hr": 2e-05,
+    "cache_creation_input_token_cost_batches": 6.25e-06,
     "cache_read_input_token_cost": 2.5e-07,
+    "cache_read_input_token_cost_batches": 1.25e-07,
     "input_cost_per_token": 1e-05,
+    "input_cost_per_token_batches": 5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5e-05,
+    "output_cost_per_token_batches": 2.5e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2238,16 +3454,35 @@
     "thinking_always_on": true
   },
   "global.anthropic.claude-fable-5-2": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.6e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1e-05,
     "cache_creation_input_token_cost_above_1hr": 1.6e-05,
+    "cache_creation_input_token_cost_batches": 5e-06,
     "cache_read_input_token_cost": 2e-07,
+    "cache_read_input_token_cost_batches": 1e-07,
     "input_cost_per_token": 8e-06,
+    "input_cost_per_token_batches": 4e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 4e-05,
+    "output_cost_per_token_batches": 2e-05,
     "prompt_cache_min_tokens": 512.0,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2278,6 +3513,20 @@
     "thinking_always_on": true
   },
   "global.anthropic.claude-haiku-4-5-20251001-v1:0": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2e-06,
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    },
     "cache_creation_input_token_cost": 1.25e-06,
     "cache_creation_input_token_cost_above_1hr": 2e-06,
     "cache_read_input_token_cost": 1e-07,
@@ -2310,8 +3559,34 @@
     }
   },
   "global.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.25e-07,
+      "cache_creation_input_token_cost_above_1hr": 2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5e-08,
+      "input_cost_per_token_above_100k_tokens": 5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.5e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.25e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.25e-07,
     "cache_creation_input_token_cost_above_1hr": 2e-07,
@@ -2365,17 +3640,39 @@
     }
   },
   "global.anthropic.claude-opus-4-7": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-opus-4-7",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.25e-06,
     "cache_creation_input_token_cost_above_1hr": 1e-05,
+    "cache_creation_input_token_cost_batches": 3.125e-06,
     "cache_read_input_token_cost": 5e-07,
+    "cache_read_input_token_cost_batches": 2.5e-07,
     "input_cost_per_token": 5e-06,
+    "input_cost_per_token_batches": 2.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.5e-05,
+    "output_cost_per_token_batches": 1.25e-05,
     "prompt_cache_min_tokens": 2048,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2408,17 +3705,40 @@
     }
   },
   "global.anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-opus-4-8",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.25e-06,
     "cache_creation_input_token_cost_above_1hr": 1e-05,
+    "cache_creation_input_token_cost_batches": 3.125e-06,
     "cache_read_input_token_cost": 5e-07,
+    "cache_read_input_token_cost_batches": 2.5e-07,
     "input_cost_per_token": 5e-06,
+    "input_cost_per_token_batches": 2.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.5e-05,
+    "output_cost_per_token_batches": 1.25e-05,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2454,7 +3774,25 @@
     }
   },
   "global.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-opus-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.25e-06,
     "cache_creation_input_token_cost_above_1hr": 1e-05,
     "cache_read_input_token_cost": 5e-07,
@@ -2501,17 +3839,41 @@
     }
   },
   "global.anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 5e-06,
     "cache_creation_input_token_cost_above_1hr": 8e-06,
+    "cache_creation_input_token_cost_batches": 2.5e-06,
     "cache_read_input_token_cost": 2e-07,
+    "cache_read_input_token_cost_batches": 1e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4e-06,
+    "input_cost_per_token_batches": 2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2e-05,
+    "output_cost_per_token_batches": 1e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2547,18 +3909,100 @@
       "region": "us-east-1"
     }
   },
+  "global.anthropic.claude-opus-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 5e-06,
+    "cache_creation_input_token_cost_above_1hr": 8e-06,
+    "cache_read_input_token_cost": 2e-07,
+    "default_reasoning_effort": "medium",
+    "input_cost_per_token": 4e-06,
+    "input_cost_per_token_batches": 2e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 2e-05,
+    "output_cost_per_token_batches": 1e-05,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output_by_default": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "global.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-sonnet-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 2.5e-06,
     "cache_creation_input_token_cost_above_1hr": 4e-06,
+    "cache_creation_input_token_cost_batches": 1.25e-06,
     "cache_read_input_token_cost": 2e-07,
+    "cache_read_input_token_cost_batches": 1e-07,
     "input_cost_per_token": 2e-06,
+    "input_cost_per_token_batches": 1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2595,17 +4039,42 @@
     }
   },
   "global.anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "global.anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 2.5e-06,
     "cache_creation_input_token_cost_above_1hr": 4e-06,
+    "cache_creation_input_token_cost_batches": 1.25e-06,
     "cache_read_input_token_cost": 1e-07,
+    "cache_read_input_token_cost_batches": 5e-08,
     "input_cost_per_token": 2e-06,
+    "input_cost_per_token_batches": 1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -2642,12 +4111,74 @@
       "region": "us-east-1"
     }
   },
+  "global.anthropic.claude-sonnet-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 2.5e-06,
+    "cache_creation_input_token_cost_above_1hr": 4e-06,
+    "cache_read_input_token_cost": 1e-07,
+    "input_cost_per_token": 2e-06,
+    "input_cost_per_token_batches": 1e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 1e-05,
+    "output_cost_per_token_batches": 5e-06,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "global.cohere.embed-v4:0": {
+    "cache_read_input_token_cost_batches": 0.0,
     "input_cost_per_token": 1.2e-07,
+    "input_cost_per_token_batches": 6e-08,
     "litellm_provider": "bedrock",
     "max_input_tokens": 128000,
     "mode": "embedding",
     "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
     "output_vector_size": 1536,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_embedding_image_input": true
@@ -2690,6 +4221,45 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 5e-07,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 1e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 5e-07,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 5e-07,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 2e-06,
+      "cache_creation_input_token_cost_above_12hr_batches": 2.5e-07,
+      "cache_creation_input_token_cost_above_12hr_flex": 2.5e-07,
+      "cache_creation_input_token_cost_above_12hr_priority": 1e-06,
+      "cache_creation_input_token_cost_above_272k_tokens": 5e-07,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 2.5e-07,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 1e-06,
+      "cache_creation_input_token_cost_flex": 1.25e-07,
+      "cache_creation_input_token_cost_priority": 5e-07,
+      "cache_read_input_token_cost_above_272k_tokens": 4e-08,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 2e-08,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 8e-08,
+      "input_cost_per_token_above_272k_tokens": 4e-07,
+      "input_cost_per_token_above_272k_tokens_flex": 2e-07,
+      "input_cost_per_token_above_272k_tokens_priority": 8e-07,
+      "output_cost_per_token_above_272k_tokens": 1.8e-06,
+      "output_cost_per_token_above_272k_tokens_flex": 9e-07,
+      "output_cost_per_token_above_272k_tokens_priority": 3.6e-06,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 2.5e-07,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 1.2e-06,
     "output_cost_per_token_above_272k_tokens": 1.8e-06,
     "output_cost_per_token_above_272k_tokens_batches": 9e-07,
@@ -2782,6 +4352,45 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 1.25e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 2.5e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 1.25e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 1.25e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 5e-05,
+      "cache_creation_input_token_cost_above_12hr_batches": 6.25e-06,
+      "cache_creation_input_token_cost_above_12hr_flex": 6.25e-06,
+      "cache_creation_input_token_cost_above_12hr_priority": 2.5e-05,
+      "cache_creation_input_token_cost_above_272k_tokens": 1.25e-05,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 6.25e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 2.5e-05,
+      "cache_creation_input_token_cost_flex": 3.125e-06,
+      "cache_creation_input_token_cost_priority": 1.25e-05,
+      "cache_read_input_token_cost_above_272k_tokens": 1e-06,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 5e-07,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 2e-06,
+      "input_cost_per_token_above_272k_tokens": 1e-05,
+      "input_cost_per_token_above_272k_tokens_flex": 5e-06,
+      "input_cost_per_token_above_272k_tokens_priority": 2e-05,
+      "output_cost_per_token_above_272k_tokens": 4.5e-05,
+      "output_cost_per_token_above_272k_tokens_flex": 2.25e-05,
+      "output_cost_per_token_above_272k_tokens_priority": 9e-05,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 6.25e-06,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 3e-05,
     "output_cost_per_token_above_272k_tokens": 4.5e-05,
     "output_cost_per_token_above_272k_tokens_batches": 2.25e-05,
@@ -2875,6 +4484,45 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_batches": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_flex": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_priority": 1e-05,
+      "cache_creation_input_token_cost_above_272k_tokens": 5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 2.5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 1e-05,
+      "cache_creation_input_token_cost_flex": 1.25e-06,
+      "cache_creation_input_token_cost_priority": 5e-06,
+      "cache_read_input_token_cost_above_272k_tokens": 4e-07,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 2e-07,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 8e-07,
+      "input_cost_per_token_above_272k_tokens": 4e-06,
+      "input_cost_per_token_above_272k_tokens_flex": 2e-06,
+      "input_cost_per_token_above_272k_tokens_priority": 8e-06,
+      "output_cost_per_token_above_272k_tokens": 1.8e-05,
+      "output_cost_per_token_above_272k_tokens_flex": 9e-06,
+      "output_cost_per_token_above_272k_tokens_priority": 3.6e-05,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 2.5e-06,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 1.2e-05,
     "output_cost_per_token_above_272k_tokens": 1.8e-05,
     "output_cost_per_token_above_272k_tokens_batches": 9e-06,
@@ -2975,6 +4623,47 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 2.5e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 5e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 2.5e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 2.5e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 0.0001,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.0003,
+      "cache_creation_input_token_cost_above_12hr_batches": 1.25e-05,
+      "cache_creation_input_token_cost_above_12hr_flex": 1.25e-05,
+      "cache_creation_input_token_cost_above_12hr_priority": 5e-05,
+      "cache_creation_input_token_cost_above_12hr_ultrafast": 0.00015,
+      "cache_creation_input_token_cost_above_272k_tokens": 2.5e-05,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 1.25e-05,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 5e-05,
+      "cache_creation_input_token_cost_flex": 6.25e-06,
+      "cache_creation_input_token_cost_priority": 2.5e-05,
+      "cache_read_input_token_cost_above_272k_tokens": 2e-06,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 1e-06,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 4e-06,
+      "input_cost_per_token_above_272k_tokens": 2e-05,
+      "input_cost_per_token_above_272k_tokens_flex": 1e-05,
+      "input_cost_per_token_above_272k_tokens_priority": 4e-05,
+      "output_cost_per_token_above_272k_tokens": 7.5e-05,
+      "output_cost_per_token_above_272k_tokens_flex": 3.75e-05,
+      "output_cost_per_token_above_272k_tokens_priority": 0.00015,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 1.25e-05,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 5e-05,
     "output_cost_per_token_above_272k_tokens": 7.5e-05,
     "output_cost_per_token_above_272k_tokens_batches": 3.75e-05,
@@ -3077,6 +4766,53 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 2.5e-07,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 5e-07,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 2.5e-07,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 2.5e-07,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 1e-06,
+      "cache_creation_input_token_cost_above_12hr_batches": 1.25e-07,
+      "cache_creation_input_token_cost_above_12hr_flex": 1.25e-07,
+      "cache_creation_input_token_cost_above_12hr_priority": 5e-07,
+      "cache_creation_input_token_cost_above_272k_tokens": 2.5e-07,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 1.25e-07,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 5e-07,
+      "cache_creation_input_token_cost_flex": 6.25e-08,
+      "cache_creation_input_token_cost_priority": 2.5e-07,
+      "cache_read_input_token_cost_above_272k_tokens": 2e-08,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 1e-08,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 4e-08,
+      "input_cost_per_token_above_272k_tokens": 2e-07,
+      "input_cost_per_token_above_272k_tokens_flex": 1e-07,
+      "input_cost_per_token_above_272k_tokens_priority": 4e-07,
+      "output_cost_per_token_above_272k_tokens": 7.5e-07,
+      "output_cost_per_token_above_272k_tokens_flex": 3.75e-07,
+      "output_cost_per_token_above_272k_tokens_priority": 1.5e-06,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 1.25e-07,
+      "cache_creation_input_token_cost_above_272k_tokens_decisions": 2.5e-07,
+      "cache_creation_input_token_cost_decisions": 1.25e-07,
+      "cache_read_input_token_cost_above_272k_tokens_decisions": 2e-08,
+      "cache_read_input_token_cost_decisions": 1e-08,
+      "fedramp_uplift_multiplier": 1.1,
+      "input_cost_per_token_above_272k_tokens_decisions": 2e-07,
+      "input_cost_per_token_decisions": 1e-07,
+      "output_cost_per_token_above_272k_tokens_decisions": 0.0,
+      "output_cost_per_token_decisions": 0.0,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 5e-07,
     "output_cost_per_token_above_272k_tokens": 7.5e-07,
     "output_cost_per_token_above_272k_tokens_batches": 3.75e-07,
@@ -3174,6 +4910,45 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_batches": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_flex": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_priority": 1e-05,
+      "cache_creation_input_token_cost_above_272k_tokens": 5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 2.5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 1e-05,
+      "cache_creation_input_token_cost_flex": 1.25e-06,
+      "cache_creation_input_token_cost_priority": 5e-06,
+      "cache_read_input_token_cost_above_272k_tokens": 4e-07,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 2e-07,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 8e-07,
+      "input_cost_per_token_above_272k_tokens": 4e-06,
+      "input_cost_per_token_above_272k_tokens_flex": 2e-06,
+      "input_cost_per_token_above_272k_tokens_priority": 8e-06,
+      "output_cost_per_token_above_272k_tokens": 1.5e-05,
+      "output_cost_per_token_above_272k_tokens_flex": 7.5e-06,
+      "output_cost_per_token_above_272k_tokens_priority": 3e-05,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 2.5e-06,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 1e-05,
     "output_cost_per_token_above_272k_tokens": 1.5e-05,
     "output_cost_per_token_above_272k_tokens_batches": 7.5e-06,
@@ -3276,6 +5051,47 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 6e-05,
+      "cache_creation_input_token_cost_above_12hr_batches": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_flex": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_priority": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_ultrafast": 3e-05,
+      "cache_creation_input_token_cost_above_272k_tokens": 5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 2.5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 1e-05,
+      "cache_creation_input_token_cost_flex": 1.25e-06,
+      "cache_creation_input_token_cost_priority": 5e-06,
+      "cache_read_input_token_cost_above_272k_tokens": 2e-07,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 1e-07,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 4e-07,
+      "input_cost_per_token_above_272k_tokens": 4e-06,
+      "input_cost_per_token_above_272k_tokens_flex": 2e-06,
+      "input_cost_per_token_above_272k_tokens_priority": 8e-06,
+      "output_cost_per_token_above_272k_tokens": 1.5e-05,
+      "output_cost_per_token_above_272k_tokens_flex": 7.5e-06,
+      "output_cost_per_token_above_272k_tokens_priority": 3e-05,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 2.5e-06,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 1e-05,
     "output_cost_per_token_above_272k_tokens": 1.5e-05,
     "output_cost_per_token_above_272k_tokens_batches": 7.5e-06,
@@ -3372,6 +5188,45 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_flex": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_batches": 1.25e-06,
+      "cache_creation_input_token_cost_above_12hr_flex": 1.25e-06,
+      "cache_creation_input_token_cost_above_12hr_priority": 5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens": 2.5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_flex": 1.25e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 5e-06,
+      "cache_creation_input_token_cost_flex": 6.25e-07,
+      "cache_creation_input_token_cost_priority": 2.5e-06,
+      "cache_read_input_token_cost_above_272k_tokens": 1e-07,
+      "cache_read_input_token_cost_above_272k_tokens_flex": 5e-08,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 2e-07,
+      "input_cost_per_token_above_272k_tokens": 2e-06,
+      "input_cost_per_token_above_272k_tokens_flex": 1e-06,
+      "input_cost_per_token_above_272k_tokens_priority": 4e-06,
+      "output_cost_per_token_above_272k_tokens": 7.5e-06,
+      "output_cost_per_token_above_272k_tokens_flex": 3.75e-06,
+      "output_cost_per_token_above_272k_tokens_priority": 1.5e-05,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 1.25e-06,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 5e-06,
     "output_cost_per_token_above_272k_tokens": 7.5e-06,
     "output_cost_per_token_above_272k_tokens_batches": 3.75e-06,
@@ -3466,6 +5321,40 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 4e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 8e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.00012,
+      "cache_creation_input_token_cost_above_12hr_batches": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_priority": 4e-05,
+      "cache_creation_input_token_cost_above_12hr_ultrafast": 6e-05,
+      "cache_creation_input_token_cost_above_272k_tokens": 2e-05,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 4e-05,
+      "cache_creation_input_token_cost_priority": 2e-05,
+      "cache_read_input_token_cost_above_272k_tokens": 8e-07,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 1.6e-06,
+      "input_cost_per_token_above_272k_tokens": 1.6e-05,
+      "input_cost_per_token_above_272k_tokens_priority": 3.2e-05,
+      "output_cost_per_token_above_272k_tokens": 6e-05,
+      "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 1e-05,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 4e-05,
     "output_cost_per_token_above_272k_tokens": 6e-05,
     "output_cost_per_token_above_272k_tokens_batches": 3e-05,
@@ -3485,6 +5374,22 @@
     ],
     "regional_processing_uplift_multiplier_eu": 1.1,
     "regional_processing_uplift_multiplier_us": 1.1,
+    "scheduled_pricing": [
+      {
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 0.00024,
+        "cache_creation_input_token_cost_above_12hr_ultrafast": 0.00012,
+        "cache_creation_input_token_cost_above_272k_tokens_ultrafast": 0.00012,
+        "cache_creation_input_token_cost_ultrafast": 6e-05,
+        "cache_read_input_token_cost_above_272k_tokens_ultrafast": 4.8e-06,
+        "cache_read_input_token_cost_ultrafast": 2.4e-06,
+        "effective_at": "2027-03-01T08:00:00Z",
+        "input_cost_per_token_above_272k_tokens_ultrafast": 9.6e-05,
+        "input_cost_per_token_ultrafast": 4.8e-05,
+        "output_cost_per_token_above_272k_tokens_ultrafast": 0.00036,
+        "output_cost_per_token_ultrafast": 0.00024,
+        "source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
       "search_context_size_low": 0.01,
@@ -3560,6 +5465,40 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 5e-06,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 3e-05,
+      "cache_creation_input_token_cost_above_12hr_batches": 2.5e-06,
+      "cache_creation_input_token_cost_above_12hr_priority": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_ultrafast": 1.5e-05,
+      "cache_creation_input_token_cost_above_272k_tokens": 5e-06,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 1e-05,
+      "cache_creation_input_token_cost_priority": 5e-06,
+      "cache_read_input_token_cost_above_272k_tokens": 2e-07,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 4e-07,
+      "input_cost_per_token_above_272k_tokens": 4e-06,
+      "input_cost_per_token_above_272k_tokens_priority": 8e-06,
+      "output_cost_per_token_above_272k_tokens": 1.5e-05,
+      "output_cost_per_token_above_272k_tokens_priority": 3e-05,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard",
+        "pro"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 2.5e-06,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 1e-05,
     "output_cost_per_token_above_272k_tokens": 1.5e-05,
     "output_cost_per_token_above_272k_tokens_batches": 7.5e-06,
@@ -3579,6 +5518,22 @@
     ],
     "regional_processing_uplift_multiplier_eu": 1.1,
     "regional_processing_uplift_multiplier_us": 1.1,
+    "scheduled_pricing": [
+      {
+        "cache_creation_input_token_cost_above_12hr_above_272k_tokens_ultrafast": 6e-05,
+        "cache_creation_input_token_cost_above_12hr_ultrafast": 3e-05,
+        "cache_creation_input_token_cost_above_272k_tokens_ultrafast": 3e-05,
+        "cache_creation_input_token_cost_ultrafast": 1.5e-05,
+        "cache_read_input_token_cost_above_272k_tokens_ultrafast": 1.2e-06,
+        "cache_read_input_token_cost_ultrafast": 6e-07,
+        "effective_at": "2027-03-01T08:00:00Z",
+        "input_cost_per_token_above_272k_tokens_ultrafast": 2.4e-05,
+        "input_cost_per_token_ultrafast": 1.2e-05,
+        "output_cost_per_token_above_272k_tokens_ultrafast": 9e-05,
+        "output_cost_per_token_ultrafast": 6e-05,
+        "source": "https://developers.openai.com/api/docs/pricing"
+      }
+    ],
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
       "search_context_size_low": 0.01,
@@ -3647,6 +5602,37 @@
     "max_input_tokens": 922000,
     "max_output_tokens": 128000,
     "mode": "chat",
+    "openai_chat_model_config": {
+      "cache_creation_input_token_cost_above_12hr": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens": 4e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_batches": 2e-05,
+      "cache_creation_input_token_cost_above_12hr_above_272k_tokens_priority": 8e-05,
+      "cache_creation_input_token_cost_above_12hr_batches": 1e-05,
+      "cache_creation_input_token_cost_above_12hr_priority": 4e-05,
+      "cache_creation_input_token_cost_above_272k_tokens": 2e-05,
+      "cache_creation_input_token_cost_above_272k_tokens_priority": 4e-05,
+      "cache_creation_input_token_cost_priority": 2e-05,
+      "cache_read_input_token_cost_above_272k_tokens": 8e-07,
+      "cache_read_input_token_cost_above_272k_tokens_priority": 1.6e-06,
+      "input_cost_per_token_above_272k_tokens": 1.6e-05,
+      "input_cost_per_token_above_272k_tokens_priority": 3.2e-05,
+      "output_cost_per_token_above_272k_tokens": 6e-05,
+      "output_cost_per_token_above_272k_tokens_priority": 0.00012,
+      "reasoning_contexts": [
+        "auto",
+        "current_turn",
+        "all_turns"
+      ],
+      "reasoning_modes": [
+        "standard"
+      ]
+    },
+    "openai_provider_config": {
+      "cache_creation_input_token_cost_above_272k_tokens_batches": 1e-05,
+      "fedramp_uplift_multiplier": 1.1,
+      "regional_processing_uplift_multiplier_eu": 1.1,
+      "regional_processing_uplift_multiplier_us": 1.1
+    },
     "output_cost_per_token": 4e-05,
     "output_cost_per_token_above_272k_tokens": 6e-05,
     "output_cost_per_token_above_272k_tokens_batches": 3e-05,
@@ -3677,7 +5663,8 @@
     "supported_modalities": [
       "text",
       "image",
-      "audio"
+      "audio",
+      "video"
     ],
     "supported_output_modalities": [
       "text"
@@ -3691,6 +5678,7 @@
     "supports_none_reasoning_effort": false,
     "supports_parallel_function_calling": true,
     "supports_pdf_input": true,
+    "supports_persistent_reasoning": true,
     "supports_prompt_cache_breakpoint": true,
     "supports_prompt_caching": true,
     "supports_reasoning": true,
@@ -3698,11 +5686,281 @@
     "supports_system_messages": true,
     "supports_tool_choice": true,
     "supports_tool_search": true,
+    "supports_video_input": true,
     "supports_vision": true,
     "supports_web_search": true,
     "supports_xhigh_reasoning_effort": true
   },
+  "in.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
+      "cache_creation_input_token_cost_above_1hr": 2.2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5.5e-08,
+      "input_cost_per_token_above_100k_tokens": 5.5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.75e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 1.375e-07,
+    "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
+    "cache_creation_input_token_cost_above_1hr": 2.2e-07,
+    "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.1e-06,
+    "cache_read_input_token_cost": 1.1e-08,
+    "cache_read_input_token_cost_above_100k_tokens": 5.5e-08,
+    "default_reasoning_effort": "medium",
+    "input_cost_per_token": 1.1e-07,
+    "input_cost_per_token_above_100k_tokens": 5.5e-07,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 5.5e-07,
+    "output_cost_per_token_above_100k_tokens": 2.75e-06,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/ap-south-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_bedrock_native_structured_output_by_default": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": true,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": false,
+    "thinking_on_by_default": true
+  },
+  "in.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5",
+        "region": "us-east-1"
+      }
+    },
+    "cache_creation_input_token_cost": 6.875e-06,
+    "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
+    "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
+    "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
+    "prompt_cache_min_tokens": 512.0,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/20261109224312/ap-south-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_computer_use": true,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_on_by_default": true,
+    "token_count_model": {
+      "litellm_provider": "bedrock_mantle",
+      "model": "anthropic.claude-opus-5",
+      "region": "us-east-1"
+    }
+  },
+  "in.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5",
+        "region": "us-east-1"
+      }
+    },
+    "cache_creation_input_token_cost": 2.75e-06,
+    "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
+    "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
+    "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
+    "prompt_cache_min_tokens": 1024.0,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/20261109224312/ap-south-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_computer_use": true,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_on_by_default": true,
+    "token_count_model": {
+      "litellm_provider": "bedrock_mantle",
+      "model": "anthropic.claude-sonnet-5",
+      "region": "us-east-1"
+    }
+  },
+  "in.anthropic.claude-sonnet-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 2.75e-06,
+    "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_read_input_token_cost": 1.1e-07,
+    "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/ap-south-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_between_tools_thinking": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "jp.anthropic.claude-haiku-4-5-20251001-v1:0": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-06,
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-06,
     "cache_creation_input_token_cost_above_1hr": 2.2e-06,
     "cache_read_input_token_cost": 1.1e-07,
@@ -3735,8 +5993,29 @@
     }
   },
   "jp.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
+      "cache_creation_input_token_cost_above_1hr": 2.2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5.5e-08,
+      "input_cost_per_token_above_100k_tokens": 5.5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.75e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
     "cache_creation_input_token_cost_above_1hr": 2.2e-07,
@@ -3785,16 +6064,36 @@
     "thinking_on_by_default": true
   },
   "jp.anthropic.claude-opus-4-7": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-7",
+        "region": "ap-northeast-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 2048,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -3827,17 +6126,40 @@
     }
   },
   "jp.anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-8",
+        "region": "ap-northeast-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -3873,7 +6195,20 @@
     }
   },
   "jp.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
     "cache_read_input_token_cost": 5.5e-07,
@@ -3915,17 +6250,36 @@
     "thinking_on_by_default": true
   },
   "jp.anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 5.5e-06,
     "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+    "cache_creation_input_token_cost_batches": 2.75e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4.4e-06,
+    "input_cost_per_token_batches": 2.2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.2e-05,
+    "output_cost_per_token_batches": 1.1e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -3957,17 +6311,35 @@
     "thinking_always_on": true
   },
   "jp.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -3999,17 +6371,37 @@
     "thinking_on_by_default": true
   },
   "jp.anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 1.1e-07,
+    "cache_read_input_token_cost_batches": 5.5e-08,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4064,25 +6456,51 @@
     "source": "https://developers.openai.com/api/docs/pricing"
   },
   "text-embedding-ada-002": {
+    "cache_read_input_token_cost_batches": 0.0,
     "input_cost_per_token": 1e-07,
+    "input_cost_per_token_batches": 5e-08,
     "litellm_provider": "openai",
     "max_input_tokens": 8191,
     "mode": "embedding",
     "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
     "output_vector_size": 1536,
     "source": "https://developers.openai.com/api/docs/pricing"
   },
   "us-gov.anthropic.claude-fable-5-1": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.4e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-fable-5-1",
+        "region": "us-gov-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.5e-05,
     "cache_creation_input_token_cost_above_1hr": 2.4e-05,
+    "cache_creation_input_token_cost_batches": 7.5e-06,
     "cache_read_input_token_cost": 3e-07,
+    "cache_read_input_token_cost_batches": 1.5e-07,
     "input_cost_per_token": 1.2e-05,
+    "input_cost_per_token_batches": 6e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 6e-05,
+    "output_cost_per_token_batches": 3e-05,
     "prompt_cache_min_tokens": 512,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_adaptive_thinking": true,
@@ -4113,16 +6531,34 @@
     }
   },
   "us-gov.anthropic.claude-fable-5-2": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.92e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.2e-05,
     "cache_creation_input_token_cost_above_1hr": 1.92e-05,
+    "cache_creation_input_token_cost_batches": 6e-06,
     "cache_read_input_token_cost": 2.4e-07,
+    "cache_read_input_token_cost_batches": 1.2e-07,
     "input_cost_per_token": 9.6e-06,
+    "input_cost_per_token_batches": 4.8e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 4.8e-05,
+    "output_cost_per_token_batches": 2.4e-05,
     "prompt_cache_min_tokens": 512.0,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -4148,8 +6584,33 @@
     "thinking_always_on": true
   },
   "us-gov.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 7.5e-07,
+      "cache_creation_input_token_cost_above_1hr": 2.4e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.2e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 6e-08,
+      "input_cost_per_token_above_100k_tokens": 6e-07,
+      "output_cost_per_token_above_100k_tokens": 3e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-haiku-5-5",
+        "region": "us-gov-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.5e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 7.5e-07,
     "cache_creation_input_token_cost_above_1hr": 2.4e-07,
@@ -4197,17 +6658,40 @@
     }
   },
   "us-gov.anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-8",
+        "region": "us-gov-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 7.5e-06,
     "cache_creation_input_token_cost_above_1hr": 1.2e-05,
+    "cache_creation_input_token_cost_batches": 3.75e-06,
     "cache_read_input_token_cost": 6e-07,
+    "cache_read_input_token_cost_batches": 3e-07,
     "input_cost_per_token": 6e-06,
+    "input_cost_per_token_batches": 3e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 3e-05,
+    "output_cost_per_token_batches": 1.5e-05,
     "prompt_cache_min_tokens": 1024,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_adaptive_thinking": true,
@@ -4238,7 +6722,25 @@
     }
   },
   "us-gov.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5",
+        "region": "us-gov-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 7.5e-06,
     "cache_creation_input_token_cost_above_1hr": 1.2e-05,
     "cache_read_input_token_cost": 6e-07,
@@ -4280,17 +6782,40 @@
     }
   },
   "us-gov.anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 9.6e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5-5",
+        "region": "us-gov-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 6e-06,
     "cache_creation_input_token_cost_above_1hr": 9.6e-06,
+    "cache_creation_input_token_cost_batches": 3e-06,
     "cache_read_input_token_cost": 2.4e-07,
+    "cache_read_input_token_cost_batches": 1.2e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4.8e-06,
+    "input_cost_per_token_batches": 2.4e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.4e-05,
+    "output_cost_per_token_batches": 1.2e-05,
     "prompt_cache_min_tokens": 512,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_adaptive_thinking": true,
@@ -4321,18 +6846,93 @@
       "region": "us-gov-west-1"
     }
   },
+  "us-gov.anthropic.claude-opus-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 9.6e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 6e-06,
+    "cache_creation_input_token_cost_above_1hr": 9.6e-06,
+    "cache_read_input_token_cost": 2.4e-07,
+    "default_reasoning_effort": "medium",
+    "input_cost_per_token": 4.8e-06,
+    "input_cost_per_token_batches": 2.4e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 2.4e-05,
+    "output_cost_per_token_batches": 1.2e-05,
+    "prompt_cache_min_tokens": 512.0,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-gov-west-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "us-gov.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5",
+        "region": "us-gov-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 3e-06,
     "cache_creation_input_token_cost_above_1hr": 4.8e-06,
+    "cache_creation_input_token_cost_batches": 1.5e-06,
     "cache_read_input_token_cost": 2.4e-07,
+    "cache_read_input_token_cost_batches": 1.2e-07,
     "input_cost_per_token": 2.4e-06,
+    "input_cost_per_token_batches": 1.2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.2e-05,
+    "output_cost_per_token_batches": 6e-06,
     "prompt_cache_min_tokens": 1024,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_adaptive_thinking": true,
@@ -4363,17 +6963,42 @@
     }
   },
   "us-gov.anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5-5",
+        "region": "us-gov-west-1"
+      }
+    },
     "cache_creation_input_token_cost": 3e-06,
     "cache_creation_input_token_cost_above_1hr": 4.8e-06,
+    "cache_creation_input_token_cost_batches": 1.5e-06,
     "cache_read_input_token_cost": 1.2e-07,
+    "cache_read_input_token_cost_batches": 6e-08,
     "input_cost_per_token": 2.4e-06,
+    "input_cost_per_token_batches": 1.2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.2e-05,
+    "output_cost_per_token_batches": 6e-06,
     "prompt_cache_min_tokens": 512,
     "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json",
     "supports_adaptive_thinking": true,
@@ -4405,17 +7030,95 @@
       "region": "us-gov-west-1"
     }
   },
-  "us.anthropic.claude-fable-5": {
+  "us-gov.anthropic.claude-sonnet-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 3e-06,
+    "cache_creation_input_token_cost_above_1hr": 4.8e-06,
+    "cache_read_input_token_cost": 1.2e-07,
+    "input_cost_per_token": 2.4e-06,
+    "input_cost_per_token_batches": 1.2e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 1.2e-05,
+    "output_cost_per_token_batches": 6e-06,
+    "prompt_cache_min_tokens": 512.0,
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-gov-west-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_between_tools_thinking": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
+  "us.anthropic.claude-fable-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-fable-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-05,
     "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+    "cache_creation_input_token_cost_batches": 6.875e-06,
     "cache_read_input_token_cost": 1.1e-06,
+    "cache_read_input_token_cost_batches": 5.5e-07,
     "input_cost_per_token": 1.1e-05,
+    "input_cost_per_token_batches": 5.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5.5e-05,
+    "output_cost_per_token_batches": 2.75e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4449,16 +7152,35 @@
     }
   },
   "us.anthropic.claude-fable-5-1": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.375e-05,
     "cache_creation_input_token_cost_above_1hr": 2.2e-05,
+    "cache_creation_input_token_cost_batches": 6.875e-06,
     "cache_read_input_token_cost": 2.75e-07,
+    "cache_read_input_token_cost_batches": 1.375e-07,
     "input_cost_per_token": 1.1e-05,
+    "input_cost_per_token_batches": 5.5e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 5.5e-05,
+    "output_cost_per_token_batches": 2.75e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4489,16 +7211,35 @@
     "thinking_always_on": true
   },
   "us.anthropic.claude-fable-5-2": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.76e-05,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
     "cache_creation_input_token_cost": 1.1e-05,
     "cache_creation_input_token_cost_above_1hr": 1.76e-05,
+    "cache_creation_input_token_cost_batches": 5.5e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "input_cost_per_token": 8.8e-06,
+    "input_cost_per_token_batches": 4.4e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 4.4e-05,
+    "output_cost_per_token_batches": 2.2e-05,
     "prompt_cache_min_tokens": 512.0,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4529,6 +7270,20 @@
     "thinking_always_on": true
   },
   "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 2.2e-06,
+      "supports_adaptive_thinking": null,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-haiku-4-5-20251001-v1:0"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-06,
     "cache_creation_input_token_cost_above_1hr": 2.2e-06,
     "cache_read_input_token_cost": 1.1e-07,
@@ -4561,8 +7316,34 @@
     }
   },
   "us.anthropic.claude-haiku-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
+      "cache_creation_input_token_cost_above_1hr": 2.2e-07,
+      "cache_creation_input_token_cost_above_1hr_above_100k_tokens": 1.1e-06,
+      "cache_read_input_token_cost_above_100k_tokens": 5.5e-08,
+      "input_cost_per_token_above_100k_tokens": 5.5e-07,
+      "output_cost_per_token_above_100k_tokens": 2.75e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": false,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "us.anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 1.375e-07,
     "cache_creation_input_token_cost_above_100k_tokens": 6.875e-07,
     "cache_creation_input_token_cost_above_1hr": 2.2e-07,
@@ -4616,16 +7397,37 @@
     }
   },
   "us.anthropic.claude-opus-4-6-v1": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_legacy_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_output_config_effort_ceiling": "max",
+    "bedrock_provider_config": {
+      "output_config_effort_ceiling": "max",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-opus-4-6-v1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 4096,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4656,17 +7458,39 @@
     }
   },
   "us.anthropic.claude-opus-4-7": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-7",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 2048,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4699,17 +7523,40 @@
     }
   },
   "us.anthropic.claude-opus-4-8": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-4-8",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+    "cache_creation_input_token_cost_batches": 3.4375e-06,
     "cache_read_input_token_cost": 5.5e-07,
+    "cache_read_input_token_cost_batches": 2.75e-07,
     "input_cost_per_token": 5.5e-06,
+    "input_cost_per_token_batches": 2.75e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.75e-05,
+    "output_cost_per_token_batches": 1.375e-05,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4745,7 +7592,25 @@
     }
   },
   "us.anthropic.claude-opus-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 1.1e-05,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 6.875e-06,
     "cache_creation_input_token_cost_above_1hr": 1.1e-05,
     "cache_read_input_token_cost": 5.5e-07,
@@ -4792,17 +7657,41 @@
     }
   },
   "us.anthropic.claude-opus-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 5.5e-06,
     "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+    "cache_creation_input_token_cost_batches": 2.75e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "default_reasoning_effort": "medium",
     "input_cost_per_token": 4.4e-06,
+    "input_cost_per_token_batches": 2.2e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 2.2e-05,
+    "output_cost_per_token_batches": 1.1e-05,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4838,16 +7727,95 @@
       "region": "us-east-1"
     }
   },
+  "us.anthropic.claude-opus-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 5.5e-06,
+    "cache_creation_input_token_cost_above_1hr": 8.8e-06,
+    "cache_read_input_token_cost": 2.2e-07,
+    "default_reasoning_effort": "medium",
+    "input_cost_per_token": 4.4e-06,
+    "input_cost_per_token_batches": 2.2e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 2.2e-05,
+    "output_cost_per_token_batches": 1.1e-05,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output_by_default": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "us.anthropic.claude-sonnet-4-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 6.6e-06,
+      "supports_adaptive_thinking": true,
+      "supports_legacy_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": null
+    },
+    "bedrock_provider_config": {
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock",
+        "model": "anthropic.claude-sonnet-4-6"
+      }
+    },
     "cache_creation_input_token_cost": 4.125e-06,
     "cache_creation_input_token_cost_above_1hr": 6.6e-06,
+    "cache_creation_input_token_cost_batches": 2.0625e-06,
     "cache_read_input_token_cost": 3.3e-07,
+    "cache_read_input_token_cost_batches": 1.65e-07,
     "input_cost_per_token": 3.3e-06,
+    "input_cost_per_token_batches": 1.65e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 64000,
     "mode": "chat",
     "output_cost_per_token": 1.65e-05,
+    "output_cost_per_token_batches": 8.25e-06,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4878,17 +7846,40 @@
     }
   },
   "us.anthropic.claude-sonnet-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_output_config": true,
+      "supports_per_turn_effort": null,
+      "thinking_on_by_default": true
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_native_structured_output_by_default": true,
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "anthropic.claude-sonnet-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 2.2e-07,
+    "cache_read_input_token_cost_batches": 1.1e-07,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 1024,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4925,17 +7916,42 @@
     }
   },
   "us.anthropic.claude-sonnet-5-5": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_between_tools_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
     "bedrock_converse_supports_strict_tools": false,
     "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true,
+      "token_count_model": {
+        "litellm_provider": "bedrock_mantle",
+        "model": "us.anthropic.claude-opus-5-5",
+        "region": "us-east-1"
+      }
+    },
     "cache_creation_input_token_cost": 2.75e-06,
     "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_creation_input_token_cost_batches": 1.375e-06,
     "cache_read_input_token_cost": 1.1e-07,
+    "cache_read_input_token_cost_batches": 5.5e-08,
     "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
     "litellm_provider": "bedrock_converse",
     "max_input_tokens": 1000000,
     "max_output_tokens": 128000,
     "mode": "chat",
     "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
     "prompt_cache_min_tokens": 512,
     "search_context_cost_per_query": {
       "search_context_size_high": 0.01,
@@ -4972,12 +7988,74 @@
       "region": "us-east-1"
     }
   },
+  "us.anthropic.claude-sonnet-5-6": {
+    "anthropic_chat_model_config": {
+      "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+      "supports_adaptive_thinking": true,
+      "supports_forced_tool_use": false,
+      "supports_output_config": true,
+      "supports_per_turn_effort": true,
+      "thinking_always_on": true,
+      "thinking_on_by_default": null
+    },
+    "bedrock_converse_supports_strict_tools": false,
+    "bedrock_output_config_effort_ceiling": "xhigh",
+    "bedrock_provider_config": {
+      "converse_supports_strict_tools": false,
+      "output_config_effort_ceiling": "xhigh",
+      "supports_parallel_tool_use_config": true,
+      "supports_tool_schema_defs": true
+    },
+    "cache_creation_input_token_cost": 2.75e-06,
+    "cache_creation_input_token_cost_above_1hr": 4.4e-06,
+    "cache_read_input_token_cost": 1.1e-07,
+    "input_cost_per_token": 2.2e-06,
+    "input_cost_per_token_batches": 1.1e-06,
+    "litellm_provider": "bedrock_converse",
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "mode": "chat",
+    "output_cost_per_token": 1.1e-05,
+    "output_cost_per_token_batches": 5.5e-06,
+    "prompt_cache_min_tokens": 512.0,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+    "supports_adaptive_thinking": true,
+    "supports_assistant_prefill": false,
+    "supports_bedrock_native_structured_output": true,
+    "supports_computer_use": true,
+    "supports_forced_tool_use": false,
+    "supports_function_calling": true,
+    "supports_max_reasoning_effort": true,
+    "supports_mid_conversation_system": true,
+    "supports_native_structured_output": false,
+    "supports_output_config": true,
+    "supports_parallel_tool_use_config": true,
+    "supports_pdf_input": true,
+    "supports_prompt_caching": true,
+    "supports_reasoning": true,
+    "supports_response_schema": true,
+    "supports_sampling_params": false,
+    "supports_tool_choice": true,
+    "supports_tool_schema_defs": true,
+    "supports_tool_search": true,
+    "supports_vision": true,
+    "supports_xhigh_reasoning_effort": true,
+    "thinking_always_on": true
+  },
   "us.cohere.embed-v4:0": {
+    "cache_read_input_token_cost_batches": 0.0,
     "input_cost_per_token": 1.2e-07,
+    "input_cost_per_token_batches": 6e-08,
     "litellm_provider": "bedrock",
     "max_input_tokens": 128000,
     "mode": "embedding",
     "output_cost_per_token": 0.0,
+    "output_cost_per_token_batches": 0.0,
     "output_vector_size": 1536,
     "source": "https://aws.amazon.com/bedrock/pricing/",
     "supports_embedding_image_input": true

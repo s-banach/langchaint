@@ -12,8 +12,10 @@ type AnthropicModelId = Literal[
     "claude-fable-5-2",
     "claude-fable-5-1",
     "claude-fable-5",
+    "claude-opus-5-6",
     "claude-opus-5-5",
     "claude-opus-5",
+    "claude-sonnet-5-6",
     "claude-sonnet-5-5",
     "claude-sonnet-5",
     "claude-haiku-5-5",
@@ -78,6 +80,25 @@ _CLAUDE_FABLE_5 = AnthropicPricingTable(
     web_search_usd_per_invocation=0.01,
 )
 
+_CLAUDE_OPUS_5_6 = AnthropicPricingTable(
+    standard=AnthropicRates(
+        input_tokens_cache_none=4,
+        output_tokens=20,
+        input_tokens_cache_read=0.2,
+        input_tokens_cache_write_5m=5,
+        input_tokens_cache_write_1h=8,
+    ),
+    batch=AnthropicRates(
+        input_tokens_cache_none=2,
+        output_tokens=10,
+        input_tokens_cache_read=0.1,
+        input_tokens_cache_write_5m=2.5,
+        input_tokens_cache_write_1h=4,
+    ),
+    inference_geo_us_multiplier=1.1,
+    web_search_usd_per_invocation=0.01,
+)
+
 _CLAUDE_OPUS_5_5 = AnthropicPricingTable(
     standard=AnthropicRates(
         input_tokens_cache_none=4,
@@ -111,6 +132,25 @@ _CLAUDE_OPUS_5 = AnthropicPricingTable(
         input_tokens_cache_read=0.25,
         input_tokens_cache_write_5m=3.125,
         input_tokens_cache_write_1h=5,
+    ),
+    inference_geo_us_multiplier=1.1,
+    web_search_usd_per_invocation=0.01,
+)
+
+_CLAUDE_SONNET_5_6 = AnthropicPricingTable(
+    standard=AnthropicRates(
+        input_tokens_cache_none=2,
+        output_tokens=10,
+        input_tokens_cache_read=0.1,
+        input_tokens_cache_write_5m=2.5,
+        input_tokens_cache_write_1h=4,
+    ),
+    batch=AnthropicRates(
+        input_tokens_cache_none=1,
+        output_tokens=5,
+        input_tokens_cache_read=0.05,
+        input_tokens_cache_write_5m=1.25,
+        input_tokens_cache_write_1h=2,
     ),
     inference_geo_us_multiplier=1.1,
     web_search_usd_per_invocation=0.01,
@@ -201,8 +241,10 @@ ANTHROPIC_PRICING: dict[AnthropicModelId, AnthropicPricingTable] = {
     "claude-fable-5-2": _CLAUDE_FABLE_5_2,
     "claude-fable-5-1": _CLAUDE_FABLE_5_1,
     "claude-fable-5": _CLAUDE_FABLE_5,
+    "claude-opus-5-6": _CLAUDE_OPUS_5_6,
     "claude-opus-5-5": _CLAUDE_OPUS_5_5,
     "claude-opus-5": _CLAUDE_OPUS_5,
+    "claude-sonnet-5-6": _CLAUDE_SONNET_5_6,
     "claude-sonnet-5-5": _CLAUDE_SONNET_5_5,
     "claude-sonnet-5": _CLAUDE_SONNET_5,
     "claude-haiku-5-5": _CLAUDE_HAIKU_5_5,
@@ -240,6 +282,17 @@ ANTHROPIC_BEDROCK_PRICING: dict[str, AnthropicPricingTable] = {
             input_tokens_cache_read=1,
             input_tokens_cache_write_5m=12.5,
             input_tokens_cache_write_1h=20,
+        ),
+        inference_geo_us_multiplier=None,
+        web_search_usd_per_invocation=0.01,
+    ),
+    "anthropic.claude-opus-5-6": AnthropicPricingTable(
+        standard=AnthropicRates(
+            input_tokens_cache_none=4,
+            output_tokens=20,
+            input_tokens_cache_read=0.2,
+            input_tokens_cache_write_5m=5,
+            input_tokens_cache_write_1h=8,
         ),
         inference_geo_us_multiplier=None,
         web_search_usd_per_invocation=0.01,
@@ -284,6 +337,17 @@ ANTHROPIC_BEDROCK_PRICING: dict[str, AnthropicPricingTable] = {
             input_tokens_cache_read=0.5,
             input_tokens_cache_write_5m=6.25,
             input_tokens_cache_write_1h=10,
+        ),
+        inference_geo_us_multiplier=None,
+        web_search_usd_per_invocation=0.01,
+    ),
+    "anthropic.claude-sonnet-5-6": AnthropicPricingTable(
+        standard=AnthropicRates(
+            input_tokens_cache_none=2,
+            output_tokens=10,
+            input_tokens_cache_read=0.1,
+            input_tokens_cache_write_5m=2.5,
+            input_tokens_cache_write_1h=4,
         ),
         inference_geo_us_multiplier=None,
         web_search_usd_per_invocation=0.01,
@@ -366,6 +430,7 @@ BEDROCK_CROSS_REGION_MULTIPLIER: dict[str, float] = {
     "eu": 1.1,
     "au": 1.1,
     "jp": 1.1,
+    "in": 1.1,
     "apac": 1.1,
     "global": 1.0,
     "us-gov": 1.2,

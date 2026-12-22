@@ -36,6 +36,7 @@ COHERE_BEDROCK_CROSS_REGION_MULTIPLIER: dict[str, float] = {
     "eu": 1.0,
     "au": float("nan"),
     "jp": float("nan"),
+    "in": float("nan"),
     "apac": float("nan"),
     "global": 1.0,
     "us-gov": float("nan"),

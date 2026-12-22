@@ -58,8 +58,10 @@ ANTHROPIC_LITELLM_KEYS = {
     "claude-fable-5-2": "claude-fable-5-2",
     "claude-fable-5-1": "claude-fable-5-1",
     "claude-fable-5": "claude-fable-5",
+    "claude-opus-5-6": "claude-opus-5-6",
     "claude-opus-5-5": "claude-opus-5-5",
     "claude-opus-5": "claude-opus-5",
+    "claude-sonnet-5-6": "claude-sonnet-5-6",
     "claude-sonnet-5-5": "claude-sonnet-5-5",
     "claude-sonnet-5": "claude-sonnet-5",
     "claude-haiku-5-5": "claude-haiku-5-5",
@@ -70,8 +72,10 @@ ANTHROPIC_INFERENCE_GEO_MODELS: frozenset[str] = frozenset({
     "claude-fable-5-2",
     "claude-fable-5-1",
     "claude-fable-5",
+    "claude-opus-5-6",
     "claude-opus-5-5",
     "claude-opus-5",
+    "claude-sonnet-5-6",
     "claude-sonnet-5-5",
     "claude-sonnet-5",
     "claude-haiku-5-5",
@@ -80,10 +84,12 @@ ANTHROPIC_BEDROCK_LITELLM_KEYS = {
     "anthropic.claude-fable-5-2": "anthropic.claude-fable-5-2",
     "anthropic.claude-fable-5-1": "anthropic.claude-fable-5-1",
     "anthropic.claude-fable-5": "anthropic.claude-fable-5",
+    "anthropic.claude-opus-5-6": "anthropic.claude-opus-5-6",
     "anthropic.claude-opus-5-5": "anthropic.claude-opus-5-5",
     "anthropic.claude-opus-5": "anthropic.claude-opus-5",
     "anthropic.claude-opus-4-8": "anthropic.claude-opus-4-8",
     "anthropic.claude-opus-4-7": "anthropic.claude-opus-4-7",
+    "anthropic.claude-sonnet-5-6": "anthropic.claude-sonnet-5-6",
     "anthropic.claude-sonnet-5-5": "anthropic.claude-sonnet-5-5",
     "anthropic.claude-sonnet-5": "anthropic.claude-sonnet-5",
     "anthropic.claude-haiku-5-5": "anthropic.claude-haiku-5-5",
@@ -112,17 +118,12 @@ These models accept no `dimension`.
 """
 _PRICE_FIELD = re.compile(r"cost|multiplier")
 """A LiteLLM field that sets or scales a price."""
-_EMBEDDING_DROPPED_PRICE_FIELD = re.compile(r"(?:input|output)_cost_per_token_batches")
-"""Batch API price fields omitted from embedding rate tables.
-
-No langchaint embedding adapter sends batch requests.
-"""
 _COHERE_BEDROCK_EMBEDDING_LITELLM_KEYS = (
     *COHERE_BEDROCK_EMBED_V4_LITELLM_KEYS,
     *COHERE_BEDROCK_EMBED_V3_LITELLM_KEYS,
 )
 """LiteLLM keys of every cataloged unprefixed Cohere Bedrock embedding model."""
-BEDROCK_CROSS_REGION_PREFIXES = ("us", "eu", "au", "jp", "apac", "global", "us-gov")
+BEDROCK_CROSS_REGION_PREFIXES = ("us", "eu", "au", "jp", "in", "apac", "global", "us-gov")
 """Bedrock cross-region inference profile prefixes whose LiteLLM entries are kept when present."""
 _TIER_RATE_FIELD = re.compile(
     r"(?:input_cost_per_token|output_cost_per_token|cache_read_input_token_cost"
@@ -333,11 +334,11 @@ class _LiteLLMEntry(BaseModel):
     def embedding_input_tokens_usd_per_token(self) -> Decimal:
         """Return the one rate of an embedding entry, which prices input tokens.
 
-        Embedding rate tables store only the input-token rate.
+        Embedding adapters send no Batch API requests, so their tables omit Batch API rates.
 
         Raises:
             ValueError: The entry omits the input-token rate or lists a nonzero output-token rate.
-                Other prices and multipliers must match `_EMBEDDING_DROPPED_PRICE_FIELD`.
+                The entry lists any other price or multiplier outside the Batch API.
         """
         if self.input_cost_per_token is None:
             raise ValueError("LiteLLM lists no input rate for an embedding model")
@@ -348,7 +349,7 @@ class _LiteLLMEntry(BaseModel):
             for field in self.model_dump(exclude_none=True)
             if field not in {"input_cost_per_token", "output_cost_per_token"}
             and _PRICE_FIELD.search(field) is not None
-            and _EMBEDDING_DROPPED_PRICE_FIELD.fullmatch(field) is None
+            and not field.endswith("_batches")
         ]
         if unrendered_fields:
             raise ValueError(

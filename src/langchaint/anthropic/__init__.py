@@ -20,8 +20,7 @@ Token prices use USD per one million tokens.
 Web-search prices use USD per invocation.
 Token, Batch API, and web-search price source: https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json.
 `inference_geo` price source: https://platform.claude.com/docs/en/manage-claude/data-residency.
-Cache reads cost 0.05 times base input on Claude Opus 5.5 and Claude Sonnet 5.5, and 0.025 times on Claude Fable 5.1.
-Cache reads cost 0.1 times base input on other models.
+The catalog lists each model's cache read rate in `standard.input_tokens_cache_read`.
 Five-minute cache writes cost 1.25 times base input.
 One-hour cache writes cost twice base input.
 Claude Haiku 5.5 multiplies every token rate by five above 100,000 input tokens, counting cache reads and writes.
@@ -77,10 +76,12 @@ type AnthropicBedrockModelId = (
         "anthropic.claude-fable-5-2",
         "anthropic.claude-fable-5-1",
         "anthropic.claude-fable-5",
+        "anthropic.claude-opus-5-6",
         "anthropic.claude-opus-5-5",
         "anthropic.claude-opus-5",
         "anthropic.claude-opus-4-8",
         "anthropic.claude-opus-4-7",
+        "anthropic.claude-sonnet-5-6",
         "anthropic.claude-sonnet-5-5",
         "anthropic.claude-sonnet-5",
         "anthropic.claude-haiku-5-5",
@@ -92,9 +93,10 @@ type AnthropicBedrockModelId = (
 )
 """Bedrock identifiers accepted by `AnthropicBedrock.llm`.
 
-Each identifier is sent verbatim.
-The literal values offer preferred endpoint-specific identifiers.
-A `BEDROCK_CROSS_REGION_MULTIPLIER` prefix on a literal value resolves the same catalog pricing.
+The literals include base model IDs used for pricing.
+Pass the inference profile ID required by your endpoint and region. Langchaint sends it verbatim.
+For example, `bedrock-runtime` in `us-east-1` requires a cross-region profile for Opus 5.6 and Sonnet 5.6.
+Their global profiles are `global.anthropic.claude-opus-5-6` and `global.anthropic.claude-sonnet-5-6`.
 """
 
 
